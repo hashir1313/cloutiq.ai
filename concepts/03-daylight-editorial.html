@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CloutIQ — Concept 03: Daylight Editorial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #F7F4ED;
+      --sheet: #FFFFFF;
+      --sheet-warm: #EFECE3;
+      --rule: #DDD6C8;
+      --rule-strong: #C5BCA9;
+      --ink: #151411;
+      --ink-muted: #565249;
+      --ink-dim: #787368;
+      --coral: #E64622;
+      --coral-hover: #CE3B1A;
+      --coral-soft: rgba(230, 70, 34, 0.1);
+      --green: #12754F;
+      --green-soft: rgba(18, 117, 79, 0.11);
+      --radius: 14px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-serif: 'Fraunces', Georgia, serif;
+      --font-sans: 'DM Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; color-scheme: light; background: var(--paper); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+    body { background: var(--paper); color: var(--ink); line-height: 1.58; font-variant-numeric: tabular-nums; overflow-x: hidden; }
+    ::selection { background: var(--coral); color: #fff; }
+    :focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; border-radius: 6px; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+    img { display: block; max-width: 100%; }
+
+    .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(247, 244, 237, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .nav {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.32rem;
+      letter-spacing: -0.025em;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--coral);
+    }
+
+    .nav-links { display: flex; gap: 28px; font-size: 0.92rem; color: var(--ink-muted); font-weight: 500; }
+    .nav-links a:hover { color: var(--ink); }
+
+    .nav-right { display: flex; align-items: center; gap: 14px; }
+
+    .btn-coral {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--coral);
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 0.93rem;
+      padding: 12px 22px;
+      border-radius: 999px;
+      transition: background-color 160ms ease, transform 180ms var(--ease-out);
+    }
+    .btn-coral:active { transform: scale(0.97); }
+
+    .btn-ink {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 0.93rem;
+      padding: 12px 22px;
+      border-radius: 999px;
+      transition: opacity 160ms ease, transform 180ms var(--ease-out);
+    }
+
+    .btn-line {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.93rem;
+      padding: 11px 22px;
+      border-radius: 999px;
+      transition: background-color 160ms ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn-coral:hover { background: var(--coral-hover); transform: translateY(-1px); }
+      .btn-ink:hover { opacity: 0.88; transform: translateY(-1px); }
+      .btn-line:hover { background: rgba(21, 20, 17, 0.05); }
+    }
+
+    /* Editorial Magazine Hero */
+    .hero { padding: 64px 0 84px; border-bottom: 1px solid var(--rule); }
+
+    .hero-top {
+      max-width: 840px;
+      margin-bottom: 48px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: clamp(3rem, 6vw, 5.1rem);
+      line-height: 1.01;
+      letter-spacing: -0.035em;
+      text-wrap: balance;
+    }
+    .hero h1 em {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--coral);
+    }
+
+    .hero-sub-row {
+      margin-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .hero-sub {
+      max-width: 48ch;
+      font-size: 1.08rem;
+      color: var(--ink-muted);
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+    .micro-note { font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-dim); }
+
+    /* Hero Red-Pen Interactive Script Sheet */
+    .redpen-sheet {
+      background: var(--sheet);
+      border: 1px solid var(--rule-strong);
+      border-radius: 18px;
+      box-shadow: 0 22px 50px rgba(21, 20, 17, 0.07);
+      overflow: hidden;
+    }
+
+    .sheet-bar {
+      padding: 14px 22px;
+      background: var(--sheet-warm);
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .pill-switch {
+      display: inline-flex;
+      background: var(--sheet);
+      border: 1px solid var(--rule-strong);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .pill-switch button {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+    .pill-switch button.active-ok { background: var(--ink); color: #fff; }
+    .pill-switch button.active-bad { background: var(--coral); color: #fff; }
+
+    .redpen-body {
+      display: grid;
+      grid-template-columns: 230px 1.2fr 0.85fr;
+    }
+
+    .sheet-thumb {
+      position: relative;
+      border-right: 1px solid var(--rule);
+      min-height: 310px;
+      overflow: hidden;
+    }
+    .sheet-thumb img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+    .thumb-caption {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      background: rgba(21, 20, 17, 0.82);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 7px 10px;
+      border-radius: 8px;
+    }
+
+    .sheet-script {
+      padding: 28px;
+      border-right: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .editorial-quote {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    .strike {
+      text-decoration: line-through;
+      text-decoration-color: var(--coral);
+      text-decoration-thickness: 2px;
+      color: var(--ink-dim);
+    }
+
+    .tag-cue {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      background: var(--coral-soft);
+      color: var(--coral);
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      vertical-align: middle;
+    }
+
+    .sheet-note {
+      padding: 13px 15px;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .sheet-scores {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .score-num {
+      font-family: var(--font-serif);
+      font-size: 3.6rem;
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+    }
+    .score-num.ok { color: var(--green); }
+    .score-num.bad { color: var(--coral); }
+
+    .score-rows { display: flex; flex-direction: column; gap: 12px; }
+    .s-row-top { display: flex; justify-content: space-between; font-size: 0.84rem; margin-bottom: 5px; }
+    .s-row-top span:last-child { font-family: var(--font-mono); font-weight: 600; }
+    .s-bar { height: 6px; border-radius: 999px; background: var(--sheet-warm); overflow: hidden; }
+    .s-fill { height: 100%; width: 100%; transform-origin: left; border-radius: 999px; transition: transform 380ms var(--ease-out); }
+
+    /* Sections */
+    section { padding: 84px 0; border-bottom: 1px solid var(--rule); }
+    h2.ed-h2 {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      max-width: 19ch;
+    }
+    .ed-sub { margin-top: 12px; color: var(--ink-muted); max-width: 58ch; font-size: 1rem; }
+
+    /* Tabbed Production Brief Sheet */
+    .brief-tabs {
+      margin-top: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .brief-tab {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--rule-strong);
+      background: var(--sheet);
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+    .brief-tab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .brief-pane {
+      margin-top: 18px;
+      background: var(--sheet);
+      border: 1px solid var(--rule-strong);
+      border-radius: 16px;
+      padding: 28px;
+    }
+
+    .hooks-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .ed-hook {
+      text-align: left;
+      padding: 18px;
+      border-radius: 12px;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 160ms ease;
+    }
+    .ed-hook:hover { border-color: var(--coral); }
+    .ed-hook strong { font-family: var(--font-serif); font-size: 1.08rem; font-weight: 500; line-height: 1.4; }
+    .ed-hook span { font-family: var(--font-mono); font-size: 0.72rem; color: var(--coral); }
+
+    /* MCP & Audience */
+    .grid-2 { margin-top: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .card {
+      background: var(--sheet);
+      border: 1px solid var(--rule-strong);
+      border-radius: 16px;
+      padding: 28px;
+    }
+    .card h3 { font-family: var(--font-serif); font-size: 1.45rem; margin-bottom: 10px; letter-spacing: -0.02em; }
+    .card p { color: var(--ink-muted); font-size: 0.94rem; }
+
+    .code-light {
+      margin-top: 16px;
+      background: #1C1B18;
+      color: #F7F4ED;
+      border-radius: 10px;
+      padding: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.65;
+      overflow-x: auto;
+    }
+
+    .ul-ed { list-style: none; margin-top: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 0.92rem; }
+    .ul-ed li { display: flex; gap: 9px; align-items: flex-start; }
+    .ul-ed svg { color: var(--green); flex-shrink: 0; margin-top: 3px; }
+
+    /* Pricing */
+    .price-grid { margin-top: 32px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .price-card {
+      background: var(--sheet);
+      border: 1px solid var(--rule-strong);
+      border-radius: 16px;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .price-card.featured {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: #F7F4ED;
+    }
+    .price-card.featured p, .price-card.featured .ul-ed { color: #C7C1B5; }
+    .price-card.featured .ul-ed svg { color: #FF8E72; }
+    .p-num { font-family: var(--font-serif); font-size: 3.2rem; font-weight: 700; line-height: 1; margin: 10px 0 8px; }
+    .p-num span { font-family: var(--font-sans); font-size: 0.95rem; font-weight: 400; opacity: 0.72; }
+
+    .partner-bar {
+      margin-top: 24px;
+      padding: 24px 28px;
+      border-radius: 16px;
+      background: var(--sheet-warm);
+      border: 1px solid var(--rule-strong);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    details { border-top: 1px solid var(--rule-strong); padding: 18px 0; }
+    details:last-child { border-bottom: 1px solid var(--rule-strong); }
+    summary { list-style: none; display: flex; justify-content: space-between; font-weight: 600; cursor: pointer; }
+    summary::-webkit-details-marker { display: none; }
+    details p { margin-top: 10px; color: var(--ink-muted); max-width: 68ch; font-size: 0.94rem; }
+
+    footer { padding: 36px 0 52px; font-size: 0.85rem; color: var(--ink-dim); }
+
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .redpen-body, .hooks-3, .grid-2, .price-grid { grid-template-columns: 1fr; }
+      .sheet-thumb { min-height: 220px; border-right: none; border-bottom: 1px solid var(--rule); }
+      .sheet-script { border-right: none; border-bottom: 1px solid var(--rule); }
+      section { padding: 60px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#"><span class="brand-dot" aria-hidden="true"></span>CloutIQ</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#brief">Production Brief</a>
+        <a href="#mcp">Claude &amp; ChatGPT</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-right">
+        <a style="font-size:0.9rem;color:var(--ink-muted);font-weight:500;" href="https://cloutiq.ai/login">Log in</a>
+        <a class="btn-coral" href="https://cloutiq.ai/register">Start free →</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-top">
+          <h1>Fix the script in 60 seconds, <em>before</em> you spend three hours filming.</h1>
+          <div class="hero-sub-row">
+            <p class="hero-sub">
+              Most short-form videos fail before the camera turns on. Paste your script to see its 0–100 viral score, where viewers drop off, and three sharper hooks tailored to your niche.
+            </p>
+            <div class="hero-cta-group">
+              <div class="hero-btns">
+                <a class="btn-coral" href="https://cloutiq.ai/register">Score my script free →</a>
+                <a class="btn-line" href="#brief">Inspect full sample</a>
+              </div>
+              <span class="micro-note">3 free checks total · No card required · 8 native languages</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Red-Pen Editor Interactive Sheet -->
+        <div class="redpen-sheet">
+          <div class="sheet-bar">
+            <div class="pill-switch" role="tablist">
+              <button id="ed-fit" class="active-ok" onclick="edSet('fitness', edMode)">Fitness · TikTok</button>
+              <button id="ed-meal" onclick="edSet('mealprep', edMode)">Meal Prep · Reels</button>
+            </div>
+            <div class="pill-switch" role="tablist">
+              <button id="ed-before" onclick="edSet(edSample, 'before')">Original Draft</button>
+              <button id="ed-after" class="active-ok" onclick="edSet(edSample, 'after')">CloutIQ Rewrite</button>
+            </div>
+          </div>
+
+          <div class="redpen-body">
+            <div class="sheet-thumb">
+              <img id="ed-img" src="./assets/creator-fitness.jpg" alt="Short-form creator sample frame" width="230" height="360" />
+              <div class="thumb-caption" id="ed-cap">Sample · Fitness · TikTok</div>
+            </div>
+            <div class="sheet-script">
+              <div class="editorial-quote" id="ed-quote"></div>
+              <div class="sheet-note" id="ed-note"></div>
+            </div>
+            <div class="sheet-scores">
+              <div>
+                <div class="micro-note" id="ed-s-label" style="margin-bottom:4px;">HOOK STRENGTH</div>
+                <div class="score-num ok" id="ed-s-val">91</div>
+              </div>
+              <div class="score-rows" id="ed-bars"></div>
+              <div class="micro-note">Sample analysis · AI structural estimate, not a view guarantee.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="brief">
+      <div class="container">
+        <h2 class="ed-h2">One paste returns the entire pre-production brief.</h2>
+        <p class="ed-sub">Inspect the verified Meal Prep sample from cloutiq.ai/example across every output CloutIQ builds in about a minute.</p>
+
+        <div class="brief-tabs" role="tablist">
+          <button class="brief-tab active" onclick="showPane('hooks', this)">3 Hook Rewrites</button>
+          <button class="brief-tab" onclick="showPane('pack', this)">Distribution Pack</button>
+          <button class="brief-tab" onclick="showPane('langs', this)">8 Languages + Arabic RTL</button>
+        </div>
+
+        <div class="brief-pane" id="pane-hooks">
+          <div class="hooks-3">
+            <button class="ed-hook" onclick="edCopy(this, 'Five lunches. One pan. Twelve dollars. Watch.')">
+              <strong>“Five lunches. One pan. Twelve dollars. Watch.”</strong>
+              <span>Copy hook #1</span>
+            </button>
+            <button class="ed-hook" onclick="edCopy(this, 'What did your lunch cost today? Mine cost two dollars and forty cents.')">
+              <strong>“What did your lunch cost today? Mine cost two dollars and forty cents.”</strong>
+              <span>Copy hook #2</span>
+            </button>
+            <button class="ed-hook" onclick="edCopy(this, 'You are not bad with money. You are buying lunch five times a week.')">
+              <strong>“You are not bad with money. You are buying lunch five times a week.”</strong>
+              <span>Copy hook #3</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="brief-pane" id="pane-pack" style="display:none;">
+          <div class="grid-2" style="margin-top:0;">
+            <div>
+              <h3 style="font-family:var(--font-serif);font-size:1.3rem;margin-bottom:10px;">Captions &amp; Thumbnail Concept</h3>
+              <p style="font-size:0.92rem;color:var(--ink-muted);margin-bottom:12px;"><strong>Thumbnail:</strong> Five open boxes seen from above, with "$12" in large type and the receipt in one corner.</p>
+              <ul class="ul-ed" style="margin-top:0;">
+                <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg>Five lunches for $12. Save this before Sunday.</li>
+                <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg>I stopped buying lunch for one week. This is what changed.</li>
+                <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg>Hashtags: #mealprep #budgetmeals #lunchideas #savemoney #onepanmeals</li>
+              </ul>
+            </div>
+            <div>
+              <h3 style="font-family:var(--font-serif);font-size:1.3rem;margin-bottom:10px;">B-Roll Shots &amp; On-Screen Text</h3>
+              <ul class="ul-ed" style="margin-top:0;">
+                <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg><strong>0:00–0:03</strong> — “5 lunches. $12.” · Receipt close-up, slow push in</li>
+                <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg><strong>0:12–0:15</strong> — “One pan” · Ingredients landing on counter one by one</li>
+                <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg><strong>0:24–0:27</strong> — “$2.40 each” · Fridge door opening on the five boxes</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="brief-pane" id="pane-langs" style="display:none;">
+          <p style="color:var(--ink-muted);margin-bottom:16px;">Native-quality scoring and script rewrites calibrated to each market's platform idioms—never literal English translation.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;font-family:var(--font-mono);font-size:0.78rem;">
+            <span style="padding:6px 12px;border-radius:999px;background:var(--paper);border:1px solid var(--rule);">English</span>
+            <span style="padding:6px 12px;border-radius:999px;background:var(--coral-soft);color:var(--coral);font-weight:600;">Arabic (RTL)</span>
+            <span style="padding:6px 12px;border-radius:999px;background:var(--paper);border:1px solid var(--rule);">Hindi</span>
+            <span style="padding:6px 12px;border-radius:999px;background:var(--paper);border:1px solid var(--rule);">Spanish</span>
+            <span style="padding:6px 12px;border-radius:999px;background:var(--paper);border:1px solid var(--rule);">French</span>
+            <span style="padding:6px 12px;border-radius:999px;background:var(--paper);border:1px solid var(--rule);">German</span>
+            <span style="padding:6px 12px;border-radius:999px;background:var(--paper);border:1px solid var(--rule);">Turkish</span>
+            <span style="padding:6px 12px;border-radius:999px;background:var(--paper);border:1px solid var(--rule);">Bengali</span>
+          </div>
+          <div dir="rtl" style="padding:16px 20px;background:var(--paper);border-radius:12px;border:1px solid var(--rule);font-size:1.05rem;">
+            خمس وجبات غداء، مقلاة واحدة، وبـ 12 دولاراً فقط. شاهد كيف تغيّر روتين الأسبوع.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mcp">
+      <div class="container">
+        <h2 class="ed-h2">Keep writing in Claude or ChatGPT. Score with CloutIQ.</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Native Remote MCP Connector</h3>
+            <p>Connect <code style="font-family:var(--font-mono);font-size:0.84rem;background:var(--paper);padding:2px 6px;border-radius:4px;">https://api.cloutiq.ai/mcp</code> once via OAuth. Works on Claude, Claude Code, ChatGPT (Business/Enterprise/Edu), and Cursor using your existing Free or Creator check pool.</p>
+            <pre class="code-light">claude mcp add --transport http cloutiq https://api.cloutiq.ai/mcp
+
+# Prompt inside Claude:
+"Score this Reel script with CloutIQ and fix the weakest part."
+
+# CloutIQ returns 58/100 + stronger opening:
+"I stopped buying coffee for 30 days. This is what I missed."</pre>
+          </div>
+          <div class="card">
+            <h3>Built for Creators &amp; Agencies</h3>
+            <p>Solo creators catch weak openings in 60 seconds. Agencies get an objective pre-review quality gate across 10+ weekly client scripts without burning senior strategist hours.</p>
+            <ul class="ul-ed">
+              <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg>TikTok data shows 40% of viewers decide in the first 3 seconds</li>
+              <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg>6-timestamp predicted retention curve flags exact drop-off lines</li>
+              <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg>Brand-deal scripts checked directly against the sponsor brief</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:18px;">
+          <div>
+            <h2 class="ed-h2">Honest pricing. Start free.</h2>
+            <p class="ed-sub">1 check covers up to 3,000 characters (~500 words). Prices in USD.</p>
+          </div>
+          <div class="pill-switch">
+            <button id="ed-pm" onclick="edBill('m')">Monthly</button>
+            <button id="ed-py" class="active-ok" onclick="edBill('y')">Annual · Save 34%</button>
+          </div>
+        </div>
+
+        <div class="price-grid">
+          <div class="price-card">
+            <div>
+              <strong style="font-family:var(--font-mono);font-size:0.76rem;color:var(--ink-dim);">FREE</strong>
+              <div class="p-num">$0 <span>no card</span></div>
+              <p>3 script checks total + 1 new script written in your voice. Every feature included.</p>
+              <ul class="ul-ed">
+                <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg>Viral score + 5-dimension audit</li>
+                <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg>3 hooks, rewrite, retention curve, posting pack</li>
+                <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg>8 languages + Claude &amp; ChatGPT MCP</li>
+              </ul>
+            </div>
+            <a class="btn-line" href="https://cloutiq.ai/register">Start free</a>
+          </div>
+
+          <div class="price-card featured">
+            <div>
+              <strong style="font-family:var(--font-mono);font-size:0.76rem;color:#FF8E72;">CREATOR</strong>
+              <div class="p-num" id="ed-c-price">$19 <span>/mo</span></div>
+              <p id="ed-c-sub">Billed $228/year (or $29/mo billed monthly). Cancel anytime.</p>
+              <ul class="ul-ed">
+                <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg>100 script checks every month</li>
+                <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg>3 weekly voice-matched scripts + brand-deal brief checks</li>
+                <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg>$15 for 50 extra checks (never expire)</li>
+              </ul>
+            </div>
+            <a class="btn-coral" href="https://cloutiq.ai/register">Get Creator →</a>
+          </div>
+
+          <div class="price-card">
+            <div>
+              <strong style="font-family:var(--font-mono);font-size:0.76rem;color:var(--ink-dim);">TEAM</strong>
+              <div class="p-num" style="font-size:2.2rem;padding:8px 0;">Coming soon</div>
+              <p>For agencies and brand teams sharing seats and a pooled check allowance.</p>
+              <ul class="ul-ed">
+                <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg>Everything in Creator</li>
+                <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg>Seat per teammate + one shared check pool</li>
+              </ul>
+            </div>
+            <a class="btn-line" href="mailto:team@cloutiq.ai">Email team@cloutiq.ai</a>
+          </div>
+        </div>
+
+        <div class="partner-bar">
+          <div>
+            <strong>Creator Partner Program — Earn 20% for 4 months</strong>
+            <p style="font-size:0.88rem;color:var(--ink-muted);margin-top:3px;">$23.20 per monthly referral or $45.60 per yearly referral ($228) · Referred users get +25 bonus checks · PayPal or Wise ($50 min).</p>
+          </div>
+          <a class="btn-ink" href="https://cloutiq.ai/partners">See partner program →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" style="border-bottom:none;">
+      <div class="container" style="max-width:820px;">
+        <h2 class="ed-h2" style="margin-bottom:24px;">Questions, answered plainly.</h2>
+        <details open>
+          <summary>How accurate is the viral score? <span>+</span></summary>
+          <p>Calibrated against thousands of high- and low-performing scripts for your niche and platform. Scripts above 75 consistently show better hook retention and completion rates—always an AI structural estimate, not a guarantee of views.</p>
+        </details>
+        <details>
+          <summary>Does CloutIQ work for any niche? <span>+</span></summary>
+          <p>Yes—fitness, finance, comedy, beauty, food, lifestyle, business, and more. CloutIQ detects your niche directly from the script.</p>
+        </details>
+        <details>
+          <summary>How is this different from ChatGPT? <span>+</span></summary>
+          <p>Purpose-built pre-production scoring, 3 hooks, 6-point retention curve, and posting pack in ~60 seconds instead of 20 minutes of prompting—plus native MCP integration inside Claude and ChatGPT.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;">
+      <span>© 2026 CloutIQ · Know before you film · 8 Languages · GDPR Ready</span>
+      <div style="display:flex;gap:18px;">
+        <a href="https://cloutiq.ai/example">Example</a>
+        <a href="https://cloutiq.ai/integrations">MCP</a>
+        <a href="https://cloutiq.ai/partners">Partners</a>
+        <a href="https://cloutiq.ai/privacy">Privacy</a>
+        <a href="https://cloutiq.ai/terms">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const ED = {
+      fitness: {
+        img: './assets/creator-fitness.jpg',
+        cap: 'Sample · Fitness · TikTok',
+        before: {
+          val: 18, label: 'HOOK STRENGTH', ok: false,
+          quote: '“<span class="strike">Hey guys, so today I wanted to talk about something I’ve been thinking about for a while.</span> I’ve been working out for 3 years and learned a lot, so I wanted to share some tips…”',
+          note: '<strong>Red-pen edit:</strong> Cut the 5-second filler intro. Viewers leave before learning what the tip is or why it matters.',
+          bars: [['Hook Strength', 18, '18/100'], ['Curiosity Gap', 12, '12/100'], ['Emotional Pull', 21, '21/100'], ['Avg Retention', 28, '28%']]
+        },
+        after: {
+          val: 91, label: 'HOOK STRENGTH', ok: true,
+          quote: '“I got in the best shape of my life doing the one thing every trainer told me not to do — and I have the before photos to prove it.” <span class="tag-cue">[B-ROLL: before photos]</span>',
+          note: '<strong>Why it holds:</strong> Contrarian hook + concrete visual proof in line one pushes predicted retention from 28% to 73%.',
+          bars: [['Hook Strength', 91, '91/100'], ['Curiosity Gap', 88, '88/100'], ['Emotional Pull', 84, '84/100'], ['Avg Retention', 73, '73%']]
+        }
+      },
+      mealprep: {
+        img: './assets/creator-mealprep.jpg',
+        cap: 'Sample · Meal Prep · Reels',
+        before: {
+          val: 46, label: 'VIRAL PROBABILITY', ok: false,
+          quote: '“<span class="strike">Hi guys, welcome back to my channel. Today I want to talk about meal prep.</span> First, I go to the shop on Sunday… It costs me around twelve dollars.”',
+          note: '<strong>Red-pen edit:</strong> The strongest detail ($12 for five lunches) is buried at the end behind a slow channel greeting.',
+          bars: [['Hook Strength', 28, '28/100'], ['Curiosity Gap', 34, '34/100'], ['Emotional Intensity', 39, '39/100'], ['Avg Retention', 48, '48%']]
+        },
+        after: {
+          val: 89, label: 'REWRITTEN BRIEF', ok: true,
+          quote: '“Five lunches. One pan. Twelve dollars.” <span class="tag-cue">[B-ROLL: 5 boxes overhead]</span> “What did you pay for lunch today? Keep that number in your head.” <span class="tag-cue">[RECEIPT TO LENS]</span>',
+          note: '<strong>Why it holds:</strong> Leads with the $12 promise at 0:00 and holds proof to camera right when viewers doubt the math.',
+          bars: [['Hook Strength', 90, '90/100'], ['Curiosity Gap', 86, '86/100'], ['Clarity', 92, '92/100'], ['Timed Text Cues', 100, '3 cues']]
+        }
+      }
+    };
+    let edSample = 'fitness', edMode = 'after';
+    function edSet(s, m) {
+      edSample = s; edMode = m;
+      const d = ED[s], v = d[m];
+      document.getElementById('ed-fit').className = s === 'fitness' ? 'active-ok' : '';
+      document.getElementById('ed-meal').className = s === 'mealprep' ? 'active-ok' : '';
+      document.getElementById('ed-before').className = m === 'before' ? 'active-bad' : '';
+      document.getElementById('ed-after').className = m === 'after' ? 'active-ok' : '';
+      document.getElementById('ed-img').src = d.img;
+      document.getElementById('ed-cap').textContent = d.cap;
+      document.getElementById('ed-quote').innerHTML = v.quote;
+      document.getElementById('ed-note').innerHTML = v.note;
+      document.getElementById('ed-s-label').textContent = v.label;
+      const num = document.getElementById('ed-s-val');
+      num.textContent = v.val;
+      num.className = 'score-num ' + (v.ok ? 'ok' : 'bad');
+      document.getElementById('ed-bars').innerHTML = v.bars.map(([l, p, txt]) => `
+        <div>
+          <div class="s-row-top"><span>${l}</span><span>${txt}</span></div>
+          <div class="s-bar"><div class="s-fill" style="transform:scaleX(${p/100});background:${v.ok ? 'var(--green)' : 'var(--coral)'}"></div></div>
+        </div>
+      `).join('');
+    }
+    function showPane(id, el) {
+      ['hooks', 'pack', 'langs'].forEach(p => document.getElementById('pane-' + p).style.display = p === id ? 'block' : 'none');
+      document.querySelectorAll('.brief-tab').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+    }
+    function edCopy(btn, txt) {
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+      const s = btn.querySelector('span');
+      const prev = s.textContent;
+      s.textContent = 'Copied!';
+      setTimeout(() => s.textContent = prev, 1500);
+    }
+    function edBill(mode) {
+      document.getElementById('ed-pm').className = mode === 'm' ? 'active-ok' : '';
+      document.getElementById('ed-py').className = mode === 'y' ? 'active-ok' : '';
+      document.getElementById('ed-c-price').innerHTML = mode === 'y' ? '$19 <span>/mo</span>' : '$29 <span>/mo</span>';
+      document.getElementById('ed-c-sub').textContent = mode === 'y'
+        ? 'Billed $228/year (or $29/mo billed monthly). Cancel anytime.'
+        : 'Billed $29 monthly (or $19/mo billed $228/year). Cancel anytime.';
+    }
+    edSet('fitness', 'after');
+  </script>
+</body>
+</html>

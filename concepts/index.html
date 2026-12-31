@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CloutIQ — 5 Design Direction Concepts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; background: #0B0B0D; color: #F4F4F5; font-family: 'Plus Jakarta Sans', sans-serif; overflow: hidden; }
+    .bar {
+      height: 58px;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: #121216;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .tabs { display: flex; align-items: center; gap: 6px; overflow-x: auto; }
+    .tab {
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #A1A1AA;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+    .tab:hover { color: #fff; border-color: rgba(255,255,255,0.28); }
+    .tab.active { background: #F4F4F5; color: #0B0B0D; border-color: #F4F4F5; }
+    .swatch { width: 8px; height: 8px; border-radius: 999px; display: inline-block; }
+
+    .controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .ctrl-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: #A1A1AA;
+      background: #1C1C22;
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .ctrl-btn.active { color: #fff; border-color: #fff; }
+
+    .stage {
+      height: calc(100% - 58px);
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      background: #060608;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #090C08;
+      transition: max-width 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    iframe.mobile {
+      max-width: 390px;
+      border-left: 1px solid rgba(255,255,255,0.14);
+      border-right: 1px solid rgba(255,255,255,0.14);
+    }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <div class="tabs" role="tablist" aria-label="CloutIQ Design Concepts">
+      <button class="tab active" onclick="loadConcept(0)"><span class="swatch" style="background:#D4FF33"></span>01 Acid Cut</button>
+      <button class="tab" onclick="loadConcept(1)"><span class="swatch" style="background:#FF3B30"></span>02 Director's Cut</button>
+      <button class="tab" onclick="loadConcept(2)"><span class="swatch" style="background:#E64622"></span>03 Daylight Editorial</button>
+      <button class="tab" onclick="loadConcept(3)"><span class="swatch" style="background:#38BDF8"></span>04 Signal Lab</button>
+      <button class="tab" onclick="loadConcept(4)"><span class="swatch" style="background:#FFC233"></span>05 Kinetic Reel</button>
+    </div>
+    <div class="controls">
+      <button class="ctrl-btn active" id="vp-desk" onclick="setVp('desk')">Desktop</button>
+      <button class="ctrl-btn" id="vp-mob" onclick="setVp('mob')">390px Mobile</button>
+      <a class="ctrl-btn" id="open-direct" href="./01-acid-cut.html" target="_blank" rel="noopener">Open tab ↗</a>
+    </div>
+  </div>
+  <div class="stage">
+    <iframe id="frame" src="./01-acid-cut.html" title="CloutIQ Concept Preview"></iframe>
+  </div>
+  <script>
+    const FILES = [
+      './01-acid-cut.html',
+      './02-directors-cut.html',
+      './03-daylight-editorial.html',
+      './04-signal-lab.html',
+      './05-kinetic-reel.html'
+    ];
+    function loadConcept(idx) {
+      const f = FILES[idx];
+      document.getElementById('frame').src = f;
+      document.getElementById('open-direct').href = f;
+      document.querySelectorAll('.tab').forEach((t, i) => t.classList.toggle('active', i === idx));
+    }
+    function setVp(mode) {
+      document.getElementById('frame').classList.toggle('mobile', mode === 'mob');
+      document.getElementById('vp-desk').classList.toggle('active', mode === 'desk');
+      document.getElementById('vp-mob').classList.toggle('active', mode === 'mob');
+    }
+    window.addEventListener('keydown', e => {
+      if (e.key >= '1' && e.key <= '5') loadConcept(Number(e.key) - 1);
+    });
+  </script>
+</body>
+</html>

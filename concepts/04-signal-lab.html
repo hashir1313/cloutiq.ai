@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CloutIQ — Concept 04: Signal Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070B12;
+      --panel: #0D1420;
+      --panel-2: #121C2D;
+      --border: rgba(164, 198, 240, 0.12);
+      --border-strong: rgba(164, 198, 240, 0.24);
+      --ink: #EFF5FC;
+      --ink-muted: #8FA4BE;
+      --ink-dim: #5D728C;
+      --cyan: #38BDF8;
+      --cyan-ink: #04131E;
+      --mint: #2DD4BF;
+      --rose: #FB7185;
+      --radius: 14px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; color-scheme: dark; background: var(--bg); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+    body { background: var(--bg); color: var(--ink); line-height: 1.56; font-variant-numeric: tabular-nums; overflow-x: hidden; }
+    ::selection { background: var(--cyan); color: var(--cyan-ink); }
+    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 6px; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+    img { display: block; max-width: 100%; }
+
+    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 11, 18, 0.86);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav { height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 9px; font-family: var(--font-display); font-weight: 700; font-size: 1.18rem; letter-spacing: -0.02em; }
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--cyan);
+      color: var(--cyan-ink);
+      display: grid;
+      place-items: center;
+    }
+
+    .nav-links { display: flex; gap: 26px; font-size: 0.88rem; color: var(--ink-muted); }
+    .nav-links a:hover { color: var(--ink); }
+
+    .btn-cyan {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--cyan);
+      color: var(--cyan-ink);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 11px 20px;
+      border-radius: 10px;
+      transition: transform 180ms var(--ease-out), filter 160ms ease;
+    }
+    .btn-cyan:active { transform: scale(0.98); }
+
+    .btn-slate {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--panel-2);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 11px 20px;
+      border-radius: 10px;
+      transition: border-color 160ms ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn-cyan:hover { filter: brightness(1.08); transform: translateY(-1px); }
+      .btn-slate:hover { border-color: var(--cyan); }
+    }
+
+    /* Product-Led Console Hero */
+    .hero {
+      padding: 60px 0 76px;
+      background: radial-gradient(65% 45% at 50% 0%, rgba(56, 189, 248, 0.12) 0%, rgba(7, 11, 18, 0) 75%);
+    }
+
+    .hero-copy {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 40px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 5.4vw, 4.45rem);
+      font-weight: 700;
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      text-wrap: balance;
+    }
+
+    .hero p {
+      margin: 18px auto 0;
+      max-width: 56ch;
+      color: var(--ink-muted);
+      font-size: 1.05rem;
+    }
+
+    .hero-actions {
+      margin-top: 26px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-foot {
+      margin-top: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-dim);
+    }
+
+    /* Embedded Live Pre-Production Console */
+    .console {
+      background: var(--panel);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 32px 72px rgba(0, 0, 0, 0.55);
+    }
+
+    .console-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 18px;
+      background: #0A101A;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .console-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .c-tab {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 7px 13px;
+      border-radius: 8px;
+      color: var(--ink-muted);
+      border: 1px solid transparent;
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+    .c-tab.active {
+      background: var(--panel-2);
+      border-color: var(--border-strong);
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    .console-status {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--mint);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .pulse-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--mint); }
+
+    .console-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr 0.85fr;
+    }
+
+    .c-pane {
+      padding: 24px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .c-pane:last-child { border-right: none; }
+
+    .c-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-dim);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .script-compare {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sc-block {
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      border: 1px solid var(--border);
+    }
+    .sc-weak { background: rgba(251, 113, 133, 0.06); border-color: rgba(251, 113, 133, 0.25); color: var(--ink-muted); }
+    .sc-strong { background: rgba(45, 212, 191, 0.07); border-color: rgba(45, 212, 191, 0.3); color: var(--ink); }
+
+    .delta-pill {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .delta-up { background: rgba(45, 212, 191, 0.16); color: var(--mint); }
+    .delta-down { background: rgba(251, 113, 133, 0.16); color: var(--rose); }
+
+    .metric-stack { display: flex; flex-direction: column; gap: 13px; }
+    .m-head { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 5px; }
+    .m-head span:last-child { font-family: var(--font-mono); color: var(--mint); font-weight: 600; }
+    .m-track { height: 6px; border-radius: 999px; background: rgba(255,255,255,0.07); overflow: hidden; }
+    .m-fill { height: 100%; width: 100%; transform-origin: left; border-radius: 999px; background: var(--cyan); transition: transform 360ms var(--ease-out); }
+
+    .mini-hook {
+      text-align: left;
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 9px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--ink);
+      transition: border-color 150ms ease;
+    }
+    .mini-hook:hover { border-color: var(--cyan); }
+    .mini-hook small { display: block; margin-top: 4px; font-family: var(--font-mono); font-size: 0.68rem; color: var(--cyan); }
+
+    /* Sections */
+    section { padding: 84px 0; border-top: 1px solid var(--border); }
+    .sec-h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.8vw, 2.95rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      max-width: 22ch;
+    }
+    .sec-p { margin-top: 12px; color: var(--ink-muted); max-width: 58ch; }
+
+    /* Asymmetric Data Grid */
+    .bento-lab {
+      margin-top: 36px;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+
+    .tile {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .tile h3 { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; margin-bottom: 6px; }
+    .tile p { font-size: 0.9rem; color: var(--ink-muted); }
+
+    .c-5 { grid-column: span 5; }
+    .c-7 { grid-column: span 7; }
+    .c-4 { grid-column: span 4; }
+    .c-8 { grid-column: span 8; }
+    .c-6 { grid-column: span 6; }
+
+    .creator-strip {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+    .creator-strip img {
+      width: 96px;
+      aspect-ratio: 9 / 12;
+      object-fit: cover;
+      object-position: center 20%;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+    }
+
+    /* Pricing */
+    .pricing-3 { margin-top: 32px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .p-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+    .p-box.hot { border-color: var(--cyan); background: linear-gradient(180deg, rgba(56, 189, 248, 0.08) 0%, var(--panel) 45%); }
+    .p-val { font-family: var(--font-display); font-size: 2.9rem; font-weight: 700; letter-spacing: -0.04em; line-height: 1; margin: 10px 0 6px; }
+    .p-val span { font-size: 0.92rem; font-weight: 500; color: var(--ink-muted); }
+
+    .list-ok { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 0.9rem; color: var(--ink-muted); }
+    .list-ok li { display: flex; gap: 9px; align-items: flex-start; }
+    .list-ok svg { color: var(--mint); flex-shrink: 0; margin-top: 3px; }
+
+    details {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-bottom: 10px;
+    }
+    summary { list-style: none; display: flex; justify-content: space-between; font-weight: 600; cursor: pointer; }
+    summary::-webkit-details-marker { display: none; }
+    details p { margin-top: 10px; color: var(--ink-muted); font-size: 0.92rem; max-width: 68ch; }
+
+    footer { border-top: 1px solid var(--border); padding: 36px 0 52px; font-size: 0.84rem; color: var(--ink-dim); }
+
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+      .console-grid, .pricing-3 { grid-template-columns: 1fr; }
+      .c-pane { border-right: none; border-bottom: 1px solid var(--border); }
+      .c-5, .c-7, .c-4, .c-8, .c-6 { grid-column: span 12; }
+      section { padding: 60px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 11l3.5-4 3 2.5L14 3.5"/></svg>
+        </span>
+        CloutIQ
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#console">Live Console</a>
+        <a href="#outputs">Outputs</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a style="font-size:0.88rem;color:var(--ink-muted);" href="https://cloutiq.ai/login">Log in</a>
+        <a class="btn-cyan" href="https://cloutiq.ai/register">Start free →</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="border-top:none;">
+      <div class="container">
+        <div class="hero-copy">
+          <h1>Pre-production telemetry for short-form scripts.</h1>
+          <p>Paste your draft before you shoot. Get a niche-calibrated 0–100 viral score, 6-timestamp retention prediction, three hook rewrites, and a complete posting brief in ~60 seconds.</p>
+          <div class="hero-actions">
+            <a class="btn-cyan" href="https://cloutiq.ai/register">Score my script free →</a>
+            <a class="btn-slate" href="https://cloutiq.ai/integrations">Connect via MCP</a>
+          </div>
+          <p class="hero-foot">3 free checks total · No credit card · Works in web, Claude, ChatGPT &amp; Cursor</p>
+        </div>
+
+        <!-- Embedded Interactive Console -->
+        <div class="console" id="console">
+          <div class="console-top">
+            <div class="console-tabs" role="tablist">
+              <button class="c-tab active" onclick="slTab('fitness', this)">Sample 01: Fitness · TikTok</button>
+              <button class="c-tab" onclick="slTab('mealprep', this)">Sample 02: Meal Prep · Reels</button>
+              <button class="c-tab" onclick="slTab('mcp', this)">Sample 03: Claude MCP Session</button>
+            </div>
+            <span class="console-status"><span class="pulse-dot"></span>Sample analysis · ~60s turnaround</span>
+          </div>
+
+          <div class="console-grid">
+            <div class="c-pane">
+              <div>
+                <div class="c-label"><span>Script Diff</span><span id="sl-badge" class="delta-pill delta-up">Hook 18 → 91</span></div>
+                <div class="script-compare">
+                  <div class="sc-block sc-weak" id="sl-before"></div>
+                  <div class="sc-block sc-strong" id="sl-after"></div>
+                </div>
+              </div>
+              <span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--ink-dim);">AI estimate of structural quality, not a view guarantee.</span>
+            </div>
+
+            <div class="c-pane">
+              <div>
+                <div class="c-label"><span>5-Dimension Diagnostics &amp; Retention</span><span id="sl-ret" style="color:var(--mint);">28% → 73%</span></div>
+                <svg viewBox="0 0 360 118" style="width:100%;height:auto;margin-bottom:14px;" aria-label="Sample retention curve">
+                  <line x1="8" y1="22" x2="352" y2="22" stroke="rgba(164,198,240,0.08)" />
+                  <line x1="8" y1="62" x2="352" y2="62" stroke="rgba(164,198,240,0.08)" />
+                  <line x1="8" y1="100" x2="352" y2="100" stroke="rgba(164,198,240,0.08)" />
+                  <path id="sl-path-bad" d="M 10 18 C 70 72, 130 88, 220 96 L 350 104" fill="none" stroke="#FB7185" stroke-width="2" stroke-dasharray="4 4" />
+                  <path id="sl-path-good" d="M 10 18 C 80 28, 160 36, 250 44 L 350 52" fill="none" stroke="#2DD4BF" stroke-width="2.6" />
+                </svg>
+                <div class="metric-stack" id="sl-meters"></div>
+              </div>
+            </div>
+
+            <div class="c-pane">
+              <div>
+                <div class="c-label"><span>Ready-to-Copy Outputs</span><span>Click to copy</span></div>
+                <div style="display:flex;flex-direction:column;gap:10px;" id="sl-hooks"></div>
+              </div>
+              <a class="btn-cyan" style="width:100%;" href="https://cloutiq.ai/register">Run this on your script →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="outputs">
+      <div class="container">
+        <h2 class="sec-h2">Built for creators and multi-client agencies.</h2>
+        <p class="sec-p">TikTok data shows 40% of viewers decide to stay or scroll in the first 3 seconds. CloutIQ replaces guesswork with structured pre-production checks.</p>
+
+        <div class="bento-lab">
+          <div class="tile c-7">
+            <div class="creator-strip">
+              <img src="./assets/creator-storyteller.jpg" alt="Creator writing and reviewing scripts at desk" width="96" height="128" />
+              <div>
+                <h3>Remote MCP Server (<code style="font-family:var(--font-mono);font-size:0.92rem;color:var(--cyan);">api.cloutiq.ai/mcp</code>)</h3>
+                <p>Use CloutIQ directly inside Claude, Claude Code, ChatGPT (Business/Enterprise/Edu), and Cursor. Analyse scripts, list past scores, and inspect plans from one shared check pool.</p>
+              </div>
+            </div>
+            <pre style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:13px 15px;font-family:var(--font-mono);font-size:0.78rem;overflow-x:auto;color:var(--cyan);">claude mcp add --transport http cloutiq https://api.cloutiq.ai/mcp</pre>
+          </div>
+
+          <div class="tile c-5">
+            <div>
+              <h3>8 Native Languages + Arabic RTL</h3>
+              <p>Generated natively in English, Arabic (RTL), Hindi, Spanish, French, German, Turkish, and Bengali—calibrated to each region's platform voice.</p>
+            </div>
+            <div dir="rtl" style="padding:12px 14px;background:var(--bg);border:1px solid var(--border);border-radius:10px;font-size:0.95rem;">
+              خمس وجبات غداء، مقلاة واحدة، وبـ 12 دولاراً فقط.
+            </div>
+          </div>
+
+          <div class="tile c-6">
+            <div>
+              <h3>For Solo Creators</h3>
+              <p>Stop filming blind. Every check includes viral score, 5-dimension reasoning, 3 niche hooks, annotated rewrite with B-roll &amp; pattern interrupts, captions, hashtags, thumbnail concept, and timed on-screen text.</p>
+            </div>
+          </div>
+
+          <div class="tile c-6">
+            <div>
+              <h3>For Content Agencies</h3>
+              <p>Put a consistent quality filter between junior scriptwriters and client review. Score every draft per client niche, cut senior rewrite loops, and show clients objective data instead of opinions.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;">
+          <div>
+            <h2 class="sec-h2">Predictable pricing in USD.</h2>
+            <p class="sec-p">1 check covers up to 3,000 characters (~500 words). Longer scripts use 1 extra check per 3,000 additional characters.</p>
+          </div>
+          <div class="console-tabs">
+            <button class="c-tab" id="sl-mo" onclick="slBill('mo')">Monthly</button>
+            <button class="c-tab active" id="sl-yr" onclick="slBill('yr')">Annual · Save 34%</button>
+          </div>
+        </div>
+
+        <div class="pricing-3">
+          <div class="p-box">
+            <div>
+              <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--ink-dim);">FREE</span>
+              <div class="p-val">$0 <span>no card</span></div>
+              <ul class="list-ok" style="margin-top:16px;">
+                <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg>3 script checks total + 1 voice-matched script</li>
+                <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg>Every analysis feature + 8 languages</li>
+                <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg>Works in Claude &amp; ChatGPT via MCP</li>
+              </ul>
+            </div>
+            <a class="btn-slate" href="https://cloutiq.ai/register">Start free</a>
+          </div>
+
+          <div class="p-box hot">
+            <div>
+              <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--cyan);">CREATOR</span>
+              <div class="p-val" id="sl-price">$19 <span>/mo · $228/yr</span></div>
+              <ul class="list-ok" style="margin-top:16px;">
+                <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg>100 script checks every month</li>
+                <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg>3 weekly voice scripts + brand-deal brief checks</li>
+                <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg>$15 for 50 extra checks (never expire) · Cancel anytime</li>
+              </ul>
+            </div>
+            <a class="btn-cyan" href="https://cloutiq.ai/register">Get Creator →</a>
+          </div>
+
+          <div class="p-box">
+            <div>
+              <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--ink-dim);">TEAM</span>
+              <div class="p-val" style="font-size:2rem;padding:8px 0;">Coming soon</div>
+              <ul class="list-ok" style="margin-top:16px;">
+                <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg>Everything in Creator</li>
+                <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg>Teammate seats + shared check pool</li>
+              </ul>
+            </div>
+            <a class="btn-slate" href="mailto:team@cloutiq.ai">Email team@cloutiq.ai</a>
+          </div>
+        </div>
+
+        <div class="tile" style="margin-top:20px;flex-direction:row;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;">
+          <div>
+            <h3>Creator Partner Program — 20% commission for 4 months</h3>
+            <p>Earn $23.20 per monthly referral ($29/mo) or $45.60 per yearly referral ($228) + 25 extra checks for each new paying customer. Paid via PayPal or Wise ($50 min, 60-day hold).</p>
+          </div>
+          <a class="btn-slate" href="https://cloutiq.ai/partners">Partner terms →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container" style="max-width:820px;">
+        <h2 class="sec-h2" style="margin-bottom:24px;">FAQ</h2>
+        <details open>
+          <summary>How accurate is the viral score? <span>+</span></summary>
+          <p>Benchmarked against thousands of scripts calibrated to your niche and platform. Scores above 75 consistently show stronger hook retention and completion—positioned candidly as an AI structural estimate, not a guarantee of views.</p>
+        </details>
+        <details>
+          <summary>Why use CloutIQ instead of ChatGPT? <span>+</span></summary>
+          <p>Dedicated pre-production scoring, 6-timestamp retention curve, 3 niche hooks, and posting pack in ~60 seconds instead of 20 minutes of prompt engineering—and it plugs directly into Claude and ChatGPT via MCP.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;">
+      <span>© 2026 CloutIQ · Pre-production intelligence for TikTok, Reels &amp; Shorts · GDPR Ready</span>
+      <div style="display:flex;gap:18px;">
+        <a href="https://cloutiq.ai/example">Example</a>
+        <a href="https://cloutiq.ai/integrations">MCP</a>
+        <a href="https://cloutiq.ai/partners">Partners</a>
+        <a href="https://cloutiq.ai/privacy">Privacy</a>
+        <a href="https://cloutiq.ai/terms">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const SL = {
+      fitness: {
+        badge: 'Hook 18 → 91',
+        ret: 'Avg Ret 28% → 73%',
+        before: '<strong>Original (Hook 18):</strong> “Hey guys, so today I wanted to talk about something I’ve been thinking about for a while. I’ve been working out for 3 years…”',
+        after: '<strong>Rewrite (Hook 91):</strong> “I got in the best shape of my life doing the one thing every trainer told me not to do — and I have the before photos to prove it.”',
+        meters: [['Hook Strength', 91, '91 / 100'], ['Curiosity Gap', 88, '88 / 100'], ['Emotional Pull', 84, '84 / 100'], ['Avg Retention', 73, '73%']],
+        hooks: [
+          'I got in the best shape of my life doing the one thing every trainer told me not to do — and I have the before photos to prove it.',
+          'Stop doing 60-minute workouts if you missed this one rule.',
+          'Every trainer warned me against this split. Here are the photos.'
+        ]
+      },
+      mealprep: {
+        badge: 'Viral Prob 46 → 89',
+        ret: 'Avg Ret 48% → 76%',
+        before: '<strong>Original (Hook 28):</strong> “Hi guys, welcome back to my channel. Today I want to talk about meal prep… It costs me around twelve dollars.”',
+        after: '<strong>Rewrite:</strong> “Five lunches. One pan. Twelve dollars.” [B-ROLL: 5 boxes overhead] “What did you pay for lunch today? Keep that number in your head.”',
+        meters: [['Hook Strength', 90, '90 / 100'], ['Curiosity Gap', 86, '86 / 100'], ['Clarity', 92, '92 / 100'], ['Timed Text Cues', 100, '3 cues']],
+        hooks: [
+          'Five lunches. One pan. Twelve dollars. Watch.',
+          'What did your lunch cost today? Mine cost two dollars and forty cents.',
+          'You are not bad with money. You are buying lunch five times a week.'
+        ]
+      },
+      mcp: {
+        badge: 'Claude MCP · 58 → Fixed',
+        ret: 'Same check pool',
+        before: '<strong>Prompt in Claude:</strong> “Score this Reel script with CloutIQ and fix the weakest part.”',
+        after: '<strong>Claude using CloutIQ:</strong> “It scores 58/100. The hook is weakest because line one doesn’t say why to keep watching. Stronger opening: ‘I stopped buying coffee for 30 days. This is what I missed.’”',
+        meters: [['Endpoint', 100, 'api.cloutiq.ai/mcp'], ['Auth', 100, 'OAuth 2.0'], ['Free Plan Support', 100, '3 checks total'], ['Creator Plan', 100, '100 / mo']],
+        hooks: [
+          'I stopped buying coffee for 30 days. This is what I missed.',
+          'claude mcp add --transport http cloutiq https://api.cloutiq.ai/mcp',
+          'Which of my last ten CloutIQ scripts scored highest, and what do they have in common?'
+        ]
+      }
+    };
+    function slTab(k, el) {
+      document.querySelectorAll('#console .c-tab').forEach(b => b.classList.remove('active'));
+      if (el) el.classList.add('active');
+      const d = SL[k];
+      document.getElementById('sl-badge').textContent = d.badge;
+      document.getElementById('sl-ret').textContent = d.ret;
+      document.getElementById('sl-before').innerHTML = d.before;
+      document.getElementById('sl-after').innerHTML = d.after;
+      document.getElementById('sl-meters').innerHTML = d.meters.map(([l, p, v]) => `
+        <div><div class="m-head"><span>${l}</span><span>${v}</span></div><div class="m-track"><div class="m-fill" style="transform:scaleX(${p/100});"></div></div></div>
+      `).join('');
+      document.getElementById('sl-hooks').innerHTML = d.hooks.map(h => `
+        <button class="mini-hook" onclick="slCopy(this)">“${h}”<small>Click to copy</small></button>
+      `).join('');
+    }
+    function slCopy(btn) {
+      const txt = btn.childNodes[0].textContent.replace(/^“|”$/g, '');
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+      const sm = btn.querySelector('small');
+      sm.textContent = 'Copied!';
+      setTimeout(() => sm.textContent = 'Click to copy', 1400);
+    }
+    function slBill(m) {
+      document.getElementById('sl-mo').className = 'c-tab' + (m === 'mo' ? ' active' : '');
+      document.getElementById('sl-yr').className = 'c-tab' + (m === 'yr' ? ' active' : '');
+      document.getElementById('sl-price').innerHTML = m === 'yr' ? '$19 <span>/mo · $228/yr</span>' : '$29 <span>/mo · monthly</span>';
+    }
+    slTab('fitness', document.querySelector('#console .c-tab'));
+  </script>
+</body>
+</html>
