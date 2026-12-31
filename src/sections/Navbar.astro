@@ -2,8 +2,15 @@
 import { NAV_LINKS, ROUTES, SITE } from '@/data/site';
 ---
 
-<header class="sticky top-0 z-50 border-b border-[var(--border)] bg-[rgba(9,13,20,0.84)] backdrop-blur-md">
-  <div class="mx-auto flex h-[68px] w-full max-w-[1140px] items-center justify-between gap-5 px-6">
+<!-- Top scroll sentinel for zero-overhead IntersectionObserver capsule morph -->
+<div id="nav-sentinel" class="pointer-events-none absolute left-0 top-0 h-8 w-px" aria-hidden="true"></div>
+
+<header class="pointer-events-none fixed inset-x-0 top-0 z-50 px-4 pt-3 sm:px-6">
+  <div
+    id="nav-capsule"
+    data-scrolled="false"
+    class="nav-capsule pointer-events-auto mx-auto flex h-[60px] w-full max-w-[1140px] items-center justify-between gap-5 px-4 sm:px-6"
+  >
     <a
       href={ROUTES.home}
       class="inline-flex items-center gap-2.5 font-display text-lg font-extrabold tracking-[-0.025em] text-[var(--ink)]"
@@ -27,7 +34,7 @@ import { NAV_LINKS, ROUTES, SITE } from '@/data/site';
       ))}
     </nav>
 
-    <div class="flex items-center gap-3.5">
+    <div class="flex items-center gap-3">
       <a
         href={ROUTES.login}
         data-cta="nav-login"
@@ -38,7 +45,7 @@ import { NAV_LINKS, ROUTES, SITE } from '@/data/site';
       <a
         href={ROUTES.register}
         data-cta="nav-start-free"
-        class="btn-primary px-5 py-2.5 text-sm"
+        class="btn-primary px-5 py-2 text-sm"
       >
         Start free
         <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -48,3 +55,25 @@ import { NAV_LINKS, ROUTES, SITE } from '@/data/site';
     </div>
   </div>
 </header>
+
+<script>
+  const sentinel = document.getElementById('nav-sentinel');
+  const capsule = document.getElementById('nav-capsule');
+
+  if (sentinel && capsule) {
+    const sync = (isScrolled: boolean) => {
+      capsule.dataset.scrolled = isScrolled ? 'true' : 'false';
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry) sync(!entry.isIntersecting);
+      },
+      { threshold: 0 }
+    );
+
+    observer.observe(sentinel);
+    sync(window.scrollY > 24);
+  }
+</script>
