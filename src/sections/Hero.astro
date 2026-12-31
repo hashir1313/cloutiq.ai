@@ -12,180 +12,172 @@ import { ROUTES } from '@/data/site';
   class="hero-backdrop hero-viewport relative flex flex-col justify-center px-6 pb-10 pt-24 xl:py-0"
   aria-label="Hero"
 >
-  <div class="relative mx-auto grid w-full max-w-[1360px] place-items-center xl:h-[min(760px,calc(100svh-120px))] xl:mt-10">
-    <!-- 4 Edge-Anchored 9:16 Sample Cards:
+  <div class="relative mx-auto grid w-full max-w-[1360px] place-items-center xl:mt-10 xl:h-[min(760px,calc(100svh-120px))]">
+    <!-- 4 Edge-Anchored 9:16 Sample Cards (tight vertical stack on left/right edges):
          Layer 1 [data-hero-card]: subtle damped scroll drift
          Layer 2 a.creator-hit: stationary flat 2D hit-box (100% reliable hover, zero edge jitter)
          Layer 3 [data-hero-tilt]: damped 3D mouse-gaze tilt + gentle follow (pointer-events: none)
          Layer 4 .creator-frame: resting angle + crisp border/scale hover response (pointer-events: none) -->
-    <div
-      data-hero-card="tl"
-      class="absolute left-4 top-0 z-10 hidden xl:block"
-    >
-      <a
-        href="#lab"
-        data-hero-sample="fitness"
-        class="creator-hit w-[clamp(152px,19.5vh,192px)] aspect-[9/15]"
-      >
-        <div data-hero-tilt class="creator-tilt h-full w-full">
-          <div
-            style="--card-tilt: 3.1deg;"
-            class="creator-frame relative h-full w-full overflow-hidden rounded-2xl border border-white/15 bg-[var(--bg-surface)] text-left shadow-[0_24px_50px_rgba(0,0,0,0.52)]"
-          >
-            <Image
-              src={creatorFitness}
-              alt="Fitness creator speaking energetically to camera"
-              width={384}
-              height={640}
-              loading="eager"
-              class="absolute inset-0 h-full w-full object-cover object-[center_20%]"
-            />
+    <div class="absolute left-4 top-1/2 z-10 hidden -translate-y-1/2 flex-col gap-6 xl:flex">
+      <div data-hero-card="tl">
+        <a
+          href="#lab"
+          data-hero-sample="fitness"
+          class="creator-hit aspect-[9/15] w-[clamp(152px,19.5vh,192px)]"
+        >
+          <div data-hero-tilt class="creator-tilt h-full w-full">
             <div
-              class="absolute inset-0 bg-[linear-gradient(180deg,rgba(9,13,20,0.45)_0%,rgba(9,13,20,0.04)_40%,rgba(9,13,20,0.88)_100%)]"
-            />
-            <div class="relative z-10 flex h-full flex-col justify-between p-3.5">
-              <span class="w-fit rounded-full bg-[rgba(9,13,20,0.68)] px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-white/90">
-                Sample · TikTok
-              </span>
-              <div>
-                <p class="mb-2 text-[13px] font-semibold leading-snug text-white">
-                  “The one rule trainers warned me against...”
-                </p>
-                <span class="inline-block rounded-full bg-[var(--brand)] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[var(--brand-ink)]">
-                  Hook 91
+              style="--card-tilt: 3.1deg;"
+              class="creator-frame relative h-full w-full overflow-hidden rounded-2xl border border-white/15 bg-[var(--bg-surface)] text-left shadow-[0_24px_50px_rgba(0,0,0,0.52)]"
+            >
+              <Image
+                src={creatorFitness}
+                alt="Fitness creator speaking energetically to camera"
+                width={384}
+                height={640}
+                loading="eager"
+                class="absolute inset-0 h-full w-full object-cover object-[center_20%]"
+              />
+              <div
+                class="absolute inset-0 bg-[linear-gradient(180deg,rgba(9,13,20,0.45)_0%,rgba(9,13,20,0.04)_40%,rgba(9,13,20,0.88)_100%)]"
+              />
+              <div class="relative z-10 flex h-full flex-col justify-between p-3.5">
+                <span class="w-fit rounded-full bg-[rgba(9,13,20,0.68)] px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-white/90">
+                  Sample · TikTok
                 </span>
+                <div>
+                  <p class="mb-2 text-[13px] font-semibold leading-snug text-white">
+                    “The one rule trainers warned me against...”
+                  </p>
+                  <span class="inline-block rounded-full bg-[var(--brand)] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[var(--brand-ink)]">
+                    Hook 91
+                  </span>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </a>
+        </a>
+      </div>
+
+      <div data-hero-card="bl" class="ml-5">
+        <a
+          href="#mcp"
+          class="creator-hit aspect-[9/15] w-[clamp(152px,19.5vh,192px)]"
+        >
+          <div data-hero-tilt class="creator-tilt h-full w-full">
+            <div
+              style="--card-tilt: -2.8deg;"
+              class="creator-frame relative h-full w-full overflow-hidden rounded-2xl border border-white/15 bg-[var(--bg-surface)] text-left shadow-[0_24px_50px_rgba(0,0,0,0.52)]"
+            >
+              <Image
+                src={creatorStoryteller}
+                alt="Creator recording at desk with microphone"
+                width={384}
+                height={640}
+                loading="eager"
+                class="absolute inset-0 h-full w-full object-cover object-[center_20%]"
+              />
+              <div
+                class="absolute inset-0 bg-[linear-gradient(180deg,rgba(9,13,20,0.45)_0%,rgba(9,13,20,0.04)_40%,rgba(9,13,20,0.88)_100%)]"
+              />
+              <div class="relative z-10 flex h-full flex-col justify-between p-3.5">
+                <span class="w-fit rounded-full bg-[rgba(9,13,20,0.68)] px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-white/90">
+                  Sample · Claude
+                </span>
+                <div>
+                  <p class="mb-2 text-[13px] font-semibold leading-snug text-white">
+                    “No coffee for 30 days. Here’s what I missed.”
+                  </p>
+                  <span class="inline-block rounded-full bg-[var(--brand)] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[var(--brand-ink)]">
+                    58 → Fixed
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </a>
+      </div>
     </div>
 
-    <div
-      data-hero-card="tr"
-      class="absolute right-4 top-0 z-10 hidden xl:block"
-    >
-      <a
-        href="#lab"
-        data-hero-sample="mealprep"
-        class="creator-hit w-[clamp(152px,19.5vh,192px)] aspect-[9/15]"
-      >
-        <div data-hero-tilt class="creator-tilt h-full w-full">
-          <div
-            style="--card-tilt: -3.2deg;"
-            class="creator-frame relative h-full w-full overflow-hidden rounded-2xl border border-white/15 bg-[var(--bg-surface)] text-left shadow-[0_24px_50px_rgba(0,0,0,0.52)]"
-          >
-            <Image
-              src={creatorMealprep}
-              alt="Food creator holding glass meal-prep container"
-              width={384}
-              height={640}
-              loading="eager"
-              class="absolute inset-0 h-full w-full object-cover object-[center_20%]"
-            />
+    <div class="absolute right-4 top-1/2 z-10 hidden -translate-y-1/2 flex-col items-end gap-6 xl:flex">
+      <div data-hero-card="tr">
+        <a
+          href="#lab"
+          data-hero-sample="mealprep"
+          class="creator-hit aspect-[9/15] w-[clamp(152px,19.5vh,192px)]"
+        >
+          <div data-hero-tilt class="creator-tilt h-full w-full">
             <div
-              class="absolute inset-0 bg-[linear-gradient(180deg,rgba(9,13,20,0.45)_0%,rgba(9,13,20,0.04)_40%,rgba(9,13,20,0.88)_100%)]"
-            />
-            <div class="relative z-10 flex h-full flex-col justify-between p-3.5">
-              <span class="w-fit rounded-full bg-[rgba(9,13,20,0.68)] px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-white/90">
-                Sample · Reels
-              </span>
-              <div>
-                <p class="mb-2 text-[13px] font-semibold leading-snug text-white">
-                  “Five lunches. One pan. Twelve dollars.”
-                </p>
-                <span class="inline-block rounded-full bg-[var(--brand)] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[var(--brand-ink)]">
-                  3 Hooks
+              style="--card-tilt: -3.2deg;"
+              class="creator-frame relative h-full w-full overflow-hidden rounded-2xl border border-white/15 bg-[var(--bg-surface)] text-left shadow-[0_24px_50px_rgba(0,0,0,0.52)]"
+            >
+              <Image
+                src={creatorMealprep}
+                alt="Food creator holding glass meal-prep container"
+                width={384}
+                height={640}
+                loading="eager"
+                class="absolute inset-0 h-full w-full object-cover object-[center_20%]"
+              />
+              <div
+                class="absolute inset-0 bg-[linear-gradient(180deg,rgba(9,13,20,0.45)_0%,rgba(9,13,20,0.04)_40%,rgba(9,13,20,0.88)_100%)]"
+              />
+              <div class="relative z-10 flex h-full flex-col justify-between p-3.5">
+                <span class="w-fit rounded-full bg-[rgba(9,13,20,0.68)] px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-white/90">
+                  Sample · Reels
                 </span>
+                <div>
+                  <p class="mb-2 text-[13px] font-semibold leading-snug text-white">
+                    “Five lunches. One pan. Twelve dollars.”
+                  </p>
+                  <span class="inline-block rounded-full bg-[var(--brand)] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[var(--brand-ink)]">
+                    3 Hooks
+                  </span>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </a>
-    </div>
+        </a>
+      </div>
 
-    <div
-      data-hero-card="bl"
-      class="absolute bottom-0 left-9 z-10 hidden xl:block"
-    >
-      <a
-        href="#mcp"
-        class="creator-hit w-[clamp(152px,19.5vh,192px)] aspect-[9/15]"
-      >
-        <div data-hero-tilt class="creator-tilt h-full w-full">
-          <div
-            style="--card-tilt: -2.8deg;"
-            class="creator-frame relative h-full w-full overflow-hidden rounded-2xl border border-white/15 bg-[var(--bg-surface)] text-left shadow-[0_24px_50px_rgba(0,0,0,0.52)]"
-          >
-            <Image
-              src={creatorStoryteller}
-              alt="Creator recording at desk with microphone"
-              width={384}
-              height={640}
-              loading="eager"
-              class="absolute inset-0 h-full w-full object-cover object-[center_20%]"
-            />
+      <div data-hero-card="br" class="mr-5">
+        <a
+          href="#pillars"
+          class="creator-hit aspect-[9/15] w-[clamp(152px,19.5vh,192px)]"
+        >
+          <div data-hero-tilt class="creator-tilt h-full w-full">
             <div
-              class="absolute inset-0 bg-[linear-gradient(180deg,rgba(9,13,20,0.45)_0%,rgba(9,13,20,0.04)_40%,rgba(9,13,20,0.88)_100%)]"
-            />
-            <div class="relative z-10 flex h-full flex-col justify-between p-3.5">
-              <span class="w-fit rounded-full bg-[rgba(9,13,20,0.68)] px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-white/90">
-                Sample · Claude
-              </span>
-              <div>
-                <p class="mb-2 text-[13px] font-semibold leading-snug text-white">
-                  “No coffee for 30 days. Here’s what I missed.”
-                </p>
-                <span class="inline-block rounded-full bg-[var(--brand)] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[var(--brand-ink)]">
-                  58 → Fixed
+              style="--card-tilt: 2.7deg;"
+              class="creator-frame relative h-full w-full overflow-hidden rounded-2xl border border-white/15 bg-[var(--bg-surface)] text-left shadow-[0_24px_50px_rgba(0,0,0,0.52)]"
+            >
+              <Image
+                src={creatorDirector}
+                alt="Agency creative director speaking to camera"
+                width={384}
+                height={640}
+                loading="eager"
+                class="absolute inset-0 h-full w-full object-cover object-[center_20%]"
+              />
+              <div
+                class="absolute inset-0 bg-[linear-gradient(180deg,rgba(9,13,20,0.45)_0%,rgba(9,13,20,0.04)_40%,rgba(9,13,20,0.88)_100%)]"
+              />
+              <div class="relative z-10 flex h-full flex-col justify-between p-3.5">
+                <span class="w-fit rounded-full bg-[rgba(9,13,20,0.68)] px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-white/90">
+                  Sample · Agency
                 </span>
+                <div>
+                  <p class="mb-2 text-[13px] font-semibold leading-snug text-white">
+                    Pre-review quality gate in 8 native languages.
+                  </p>
+                  <span class="inline-block rounded-full bg-[var(--brand)] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[var(--brand-ink)]">
+                    EN · AR · +6
+                  </span>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </a>
-    </div>
-
-    <div
-      data-hero-card="br"
-      class="absolute bottom-0 right-9 z-10 hidden xl:block"
-    >
-      <a
-        href="#pillars"
-        class="creator-hit w-[clamp(152px,19.5vh,192px)] aspect-[9/15]"
-      >
-        <div data-hero-tilt class="creator-tilt h-full w-full">
-          <div
-            style="--card-tilt: 2.7deg;"
-            class="creator-frame relative h-full w-full overflow-hidden rounded-2xl border border-white/15 bg-[var(--bg-surface)] text-left shadow-[0_24px_50px_rgba(0,0,0,0.52)]"
-          >
-            <Image
-              src={creatorDirector}
-              alt="Agency creative director speaking to camera"
-              width={384}
-              height={640}
-              loading="eager"
-              class="absolute inset-0 h-full w-full object-cover object-[center_20%]"
-            />
-            <div
-              class="absolute inset-0 bg-[linear-gradient(180deg,rgba(9,13,20,0.45)_0%,rgba(9,13,20,0.04)_40%,rgba(9,13,20,0.88)_100%)]"
-            />
-            <div class="relative z-10 flex h-full flex-col justify-between p-3.5">
-              <span class="w-fit rounded-full bg-[rgba(9,13,20,0.68)] px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-white/90">
-                Sample · Agency
-              </span>
-              <div>
-                <p class="mb-2 text-[13px] font-semibold leading-snug text-white">
-                  Pre-review quality gate in 8 native languages.
-                </p>
-                <span class="inline-block rounded-full bg-[var(--brand)] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[var(--brand-ink)]">
-                  EN · AR · +6
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </a>
+        </a>
+      </div>
     </div>
 
     <!-- Focused Center Hierarchy -->
