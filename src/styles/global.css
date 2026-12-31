@@ -91,12 +91,25 @@
   opacity: 1;
 }
 
-/* Signature Hero Stage & Kinetic Elements */
+/* Hero 100vh Stage & Kinetic Elements */
 .hero-backdrop {
-  overflow-x: clip;
+  overflow: clip;
   background:
-    radial-gradient(58% 48% at 50% 44%, rgba(37, 99, 235, 0.17) 0%, rgba(56, 189, 248, 0.06) 36%, rgba(9, 13, 20, 0) 76%),
+    radial-gradient(58% 48% at 50% 46%, rgba(37, 99, 235, 0.17) 0%, rgba(56, 189, 248, 0.06) 36%, rgba(9, 13, 20, 0) 76%),
     var(--bg);
+}
+
+.hero-viewport {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+@media (min-width: 1280px) {
+  .hero-viewport {
+    height: 100vh;
+    height: 100svh;
+    min-height: 680px;
+  }
 }
 
 .hero-ribbon {
@@ -163,8 +176,8 @@
   transition: transform 180ms var(--ease-out);
 }
 
-/* Hover-only enhancements strictly gated to fine pointers */
-@media (hover: hover) and (pointer: fine) {
+/* Hover-only enhancements gated cleanly so touch-only phones never get stuck hover, while hybrid/touchscreen laptops work reliably */
+@media (any-hover: hover) {
   .btn-primary:hover {
     background-color: var(--brand-hover);
     transform: translateY(-1px);
@@ -179,10 +192,12 @@
   .btn-ghost:hover svg {
     transform: translate(2px, -2px);
   }
-  .creator-frame:hover {
-    transform: rotate(0deg) translateY(-4px) scale(1.02);
+  .creator-hit:hover {
+    z-index: 25;
+  }
+  .creator-hit:hover .creator-frame {
     border-color: var(--brand);
-    z-index: 12;
+    transform: rotate(var(--card-tilt, 0deg)) scale(1.03);
   }
   .hook-option:hover {
     border-color: var(--brand);
@@ -190,12 +205,21 @@
   }
 }
 
-.creator-frame {
-  transition: transform 380ms var(--ease-out), border-color 240ms ease;
+.creator-hit {
+  display: block;
+  position: relative;
+  cursor: pointer;
 }
 
 .creator-tilt {
-  transform-style: preserve-3d;
+  pointer-events: none;
+  backface-visibility: hidden;
+}
+
+.creator-frame {
+  pointer-events: none;
+  transform: rotate(var(--card-tilt, 0deg)) scale(1);
+  transition: transform 320ms var(--ease-out), border-color 200ms ease;
 }
 
 .hook-option {
