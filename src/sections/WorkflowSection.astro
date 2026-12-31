@@ -1,0 +1,59 @@
+---
+import RetentionCurve from '@/components/islands/RetentionCurve';
+
+const steps = [
+  {
+    step: '01',
+    timing: '~5 seconds',
+    title: 'Paste your script',
+    body: 'Up to 3,000 characters per check across TikTok, Reels, Shorts, or YouTube in any of 8 native languages.',
+  },
+  {
+    step: '02',
+    timing: '~60 seconds',
+    title: 'Spot where viewers drop off',
+    body: 'Get a niche-calibrated 0–100 viral score, written reasoning across 5 dimensions, and 6 predicted drop-off timestamps.',
+  },
+  {
+    step: '03',
+    timing: 'Ready to shoot',
+    title: 'Film the stronger version',
+    body: 'Walk onto set with 3 sharper hooks, an annotated rewrite with B-roll and pattern interrupts, captions, and hashtags.',
+  },
+] as const;
+---
+
+<section id="workflow" class="border-t border-[var(--border)] py-20 sm:py-28">
+  <div class="mx-auto w-full max-w-[1140px] px-6">
+    <div class="mb-12 max-w-[650px]">
+      <h2 class="text-3xl font-extrabold leading-[1.07] tracking-[-0.03em] sm:text-5xl">
+        Catch the 3-second drop before you set up the camera.
+      </h2>
+      <p class="mt-3.5 text-base leading-relaxed text-[var(--ink-muted)] sm:text-[1.05rem]">
+        TikTok data shows 40% of viewers decide to stay or scroll in the first three seconds. Fix weak beats on the page instead of after three hours of filming.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-[0.88fr_1.12fr] lg:gap-12">
+      <!-- Clean Hairline Editorial Sequence (No Boxy Nested Cards) -->
+      <ol class="divide-y divide-[var(--border)] border-y border-[var(--border)]">
+        {steps.map((item) => (
+          <li class="py-7">
+            <div class="mb-2 flex items-center justify-between font-mono text-xs text-[var(--brand)]">
+              <span>{item.step}</span>
+              <span class="text-[var(--ink-dim)]">{item.timing}</span>
+            </div>
+            <h3 class="font-display text-xl font-bold tracking-[-0.02em] text-[var(--ink)]">
+              {item.title}
+            </h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-[var(--ink-muted)] sm:text-[15px]">
+              {item.body}
+            </p>
+          </li>
+        ))}
+      </ol>
+
+      <RetentionCurve client:visible />
+    </div>
+  </div>
+</section>

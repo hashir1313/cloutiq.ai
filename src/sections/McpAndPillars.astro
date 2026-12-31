@@ -1,0 +1,57 @@
+---
+import McpShowcase from '@/components/islands/McpShowcase';
+---
+
+<section id="mcp" class="border-t border-[var(--border)] py-20 sm:py-28">
+  <div class="mx-auto w-full max-w-[1140px] px-6">
+    <div class="mb-12 max-w-[650px]">
+      <h2 class="text-3xl font-extrabold leading-[1.07] tracking-[-0.03em] sm:text-5xl">
+        Works inside Claude, ChatGPT, and Cursor.
+      </h2>
+      <p class="mt-3.5 text-base leading-relaxed text-[var(--ink-muted)] sm:text-[1.05rem]">
+        Connect CloutIQ once via MCP. Write, score, and fix hooks inside the same chat using your existing Free or Creator checks.
+      </p>
+    </div>
+
+    <McpShowcase client:visible />
+
+    <!-- Restrained 3-Pillar Typographic Strip (Replaces Diluted Multi-Grid Card Walls) -->
+    <div
+      id="pillars"
+      class="mt-16 grid grid-cols-1 gap-8 border-t border-[var(--border)] pt-12 md:grid-cols-3 md:gap-10"
+    >
+      <div>
+        <h3 class="font-display text-lg font-bold tracking-[-0.02em] text-[var(--ink)]">
+          Full distribution pack
+        </h3>
+        <p class="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">
+          Every run includes 3 caption variants, niche hashtags, a thumbnail concept, numbered B-roll shots, timed on-screen text, and sound cues.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="font-display text-lg font-bold tracking-[-0.02em] text-[var(--ink)]">
+          8 native languages + Arabic RTL
+        </h3>
+        <p class="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">
+          Written natively—not translated—in English, Arabic, Hindi, Spanish, French, German, Turkish, and Bengali.
+        </p>
+        <p
+          dir="rtl"
+          class="mt-3 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-2 text-right text-sm text-[var(--ink)]"
+        >
+          خمس وجبات غداء، مقلاة واحدة، وبـ 12 دولاراً فقط.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="font-display text-lg font-bold tracking-[-0.02em] text-[var(--ink)]">
+          Quality gate for agencies
+        </h3>
+        <p class="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">
+          Score junior drafts against client-niche benchmarks before senior review, so hours stop disappearing into avoidable hook rewrites.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

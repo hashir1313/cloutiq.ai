@@ -1,0 +1,254 @@
+---
+import { Image } from 'astro:assets';
+import creatorFitness from '@/assets/creators/creator-fitness.jpg';
+import creatorMealprep from '@/assets/creators/creator-mealprep.jpg';
+import creatorStoryteller from '@/assets/creators/creator-storyteller.jpg';
+import creatorDirector from '@/assets/creators/creator-director.jpg';
+import { ROUTES } from '@/data/site';
+---
+
+<section
+  class="hero-backdrop relative flex min-h-[790px] flex-col justify-center overflow-hidden px-6 pb-12 pt-12 xl:min-h-[820px]"
+  aria-label="Hero"
+>
+  <div class="relative mx-auto grid w-full max-w-[1360px] place-items-center xl:min-h-[720px]">
+    <!-- 4 Edge-Anchored Tilted 9:16 Sample Creator Cards (Desktop >= 1280px, generous vertical separation, zero overlap) -->
+    <a
+      href="#lab"
+      data-hero-sample="fitness"
+      class="creator-frame absolute left-4 top-1 z-10 hidden aspect-[9/15] w-[192px] rotate-[3.1deg] overflow-hidden rounded-2xl border border-white/15 bg-[var(--bg-surface)] text-left shadow-[0_24px_50px_rgba(0,0,0,0.52)] xl:block"
+    >
+      <Image
+        src={creatorFitness}
+        alt="Fitness creator speaking energetically to camera"
+        width={384}
+        height={640}
+        loading="eager"
+        class="absolute inset-0 h-full w-full object-cover object-[center_20%]"
+      />
+      <div
+        class="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(9,13,20,0.48)_0%,rgba(9,13,20,0.04)_38%,rgba(9,13,20,0.9)_100%)]"
+      />
+      <div class="relative z-10 flex h-full flex-col justify-between p-3.5">
+        <span class="w-fit rounded-full bg-[rgba(9,13,20,0.68)] px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-white/90">
+          Sample · TikTok
+        </span>
+        <div>
+          <p class="mb-2.5 text-[13px] font-semibold leading-snug text-white">
+            “I got in the best shape doing what trainers told me not to...”
+          </p>
+          <span class="inline-block rounded-full bg-[var(--brand)] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[var(--brand-ink)]">
+            Hook 91 · 73% Ret
+          </span>
+        </div>
+      </div>
+    </a>
+
+    <a
+      href="#lab"
+      data-hero-sample="mealprep"
+      class="creator-frame absolute right-4 top-0 z-10 hidden aspect-[9/15] w-[192px] -rotate-[3.2deg] overflow-hidden rounded-2xl border border-white/15 bg-[var(--bg-surface)] text-left shadow-[0_24px_50px_rgba(0,0,0,0.52)] xl:block"
+    >
+      <Image
+        src={creatorMealprep}
+        alt="Food creator holding glass meal-prep container"
+        width={384}
+        height={640}
+        loading="eager"
+        class="absolute inset-0 h-full w-full object-cover object-[center_20%]"
+      />
+      <div
+        class="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(9,13,20,0.48)_0%,rgba(9,13,20,0.04)_38%,rgba(9,13,20,0.9)_100%)]"
+      />
+      <div class="relative z-10 flex h-full flex-col justify-between p-3.5">
+        <span class="w-fit rounded-full bg-[rgba(9,13,20,0.68)] px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-white/90">
+          Sample · Reels
+        </span>
+        <div>
+          <p class="mb-2.5 text-[13px] font-semibold leading-snug text-white">
+            “Five lunches. One pan. Twelve dollars. Watch.”
+          </p>
+          <span class="inline-block rounded-full bg-[var(--brand)] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[var(--brand-ink)]">
+            3 Hooks · B-Roll
+          </span>
+        </div>
+      </div>
+    </a>
+
+    <a
+      href="#mcp"
+      class="creator-frame absolute bottom-0 left-9 z-10 hidden aspect-[9/15] w-[192px] -rotate-[2.8deg] overflow-hidden rounded-2xl border border-white/15 bg-[var(--bg-surface)] text-left shadow-[0_24px_50px_rgba(0,0,0,0.52)] xl:block"
+    >
+      <Image
+        src={creatorStoryteller}
+        alt="Creator recording at desk with microphone"
+        width={384}
+        height={640}
+        loading="eager"
+        class="absolute inset-0 h-full w-full object-cover object-[center_20%]"
+      />
+      <div
+        class="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(9,13,20,0.48)_0%,rgba(9,13,20,0.04)_38%,rgba(9,13,20,0.9)_100%)]"
+      />
+      <div class="relative z-10 flex h-full flex-col justify-between p-3.5">
+        <span class="w-fit rounded-full bg-[rgba(9,13,20,0.68)] px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-white/90">
+          Sample · Claude
+        </span>
+        <div>
+          <p class="mb-2.5 text-[13px] font-semibold leading-snug text-white">
+            “I stopped buying coffee for 30 days. This is what I missed.”
+          </p>
+          <span class="inline-block rounded-full bg-[var(--brand)] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[var(--brand-ink)]">
+            58 → Fixed in MCP
+          </span>
+        </div>
+      </div>
+    </a>
+
+    <a
+      href="#pillars"
+      class="creator-frame absolute bottom-0 right-9 z-10 hidden aspect-[9/15] w-[192px] rotate-[2.7deg] overflow-hidden rounded-2xl border border-white/15 bg-[var(--bg-surface)] text-left shadow-[0_24px_50px_rgba(0,0,0,0.52)] xl:block"
+    >
+      <Image
+        src={creatorDirector}
+        alt="Agency creative director speaking to camera"
+        width={384}
+        height={640}
+        loading="eager"
+        class="absolute inset-0 h-full w-full object-cover object-[center_20%]"
+      />
+      <div
+        class="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(9,13,20,0.48)_0%,rgba(9,13,20,0.04)_38%,rgba(9,13,20,0.9)_100%)]"
+      />
+      <div class="relative z-10 flex h-full flex-col justify-between p-3.5">
+        <span class="w-fit rounded-full bg-[rgba(9,13,20,0.68)] px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-white/90">
+          Sample · Agency
+        </span>
+        <div>
+          <p class="mb-2.5 text-[13px] font-semibold leading-snug text-white">
+            Score client drafts across 8 native languages before review.
+          </p>
+          <span class="inline-block rounded-full bg-[var(--brand)] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[var(--brand-ink)]">
+            EN · AR RTL · +6
+          </span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Focused Center Hierarchy (Zero Diluting Tickers or Eyebrows) -->
+    <div class="relative z-20 flex max-w-[660px] flex-col items-center py-4 text-center">
+      <h1 class="font-display text-[clamp(2.8rem,6.2vw,4.95rem)] font-extrabold leading-[1.02] tracking-[-0.035em] text-[var(--ink)]">
+        Know it'll perform
+        <span class="hero-ribbon text-[clamp(2.05rem,4.9vw,3.9rem)]">Before you film</span>
+      </h1>
+
+      <p class="mt-7 max-w-[490px] text-[clamp(1rem,1.35vw,1.12rem)] leading-relaxed text-[var(--ink-muted)]">
+        Paste your short-form script. In about a minute get a 0–100 viral score, three stronger hooks, a retention drop-off curve, and a film-ready rewrite.
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <a
+          href={ROUTES.register}
+          data-cta="hero-primary"
+          class="btn-primary px-7 py-3.5 text-base"
+        >
+          Score my script free
+        </a>
+        <a
+          href="#lab"
+          data-cta="hero-secondary"
+          class="btn-ghost px-4 py-3 text-[15px]"
+        >
+          See a live rewrite
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6" />
+          </svg>
+        </a>
+      </div>
+
+      <p class="mt-4 font-mono text-xs text-[var(--ink-dim)]">
+        3 free checks total · No credit card · TikTok, Reels &amp; Shorts
+      </p>
+
+      <!-- Mobile & Tablet Proof Strip (Visible without clutter on <1280px) -->
+      <div class="mt-9 grid w-full max-w-[460px] grid-cols-2 gap-3 xl:hidden">
+        <a
+          href="#lab"
+          data-hero-sample="fitness"
+          class="relative aspect-[9/11] overflow-hidden rounded-2xl border border-white/15 bg-[var(--bg-surface)] text-left"
+        >
+          <Image
+            src={creatorFitness}
+            alt="Fitness creator sample"
+            width={240}
+            height={294}
+            loading="eager"
+            class="absolute inset-0 h-full w-full object-cover object-[center_20%]"
+          />
+          <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(9,13,20,0.4)_0%,rgba(9,13,20,0.9)_100%)]" />
+          <div class="relative z-10 flex h-full flex-col justify-between p-3">
+            <span class="w-fit rounded-full bg-[rgba(9,13,20,0.68)] px-2 py-0.5 font-mono text-[10px] uppercase text-white/90">
+              Sample · TikTok
+            </span>
+            <div>
+              <p class="mb-1.5 text-xs font-semibold text-white">Hook 18 → 91</p>
+              <span class="inline-block rounded-full bg-[var(--brand)] px-2 py-0.5 font-mono text-[10px] font-bold text-[var(--brand-ink)]">
+                73% Ret
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <a
+          href="#lab"
+          data-hero-sample="mealprep"
+          class="relative aspect-[9/11] overflow-hidden rounded-2xl border border-white/15 bg-[var(--bg-surface)] text-left"
+        >
+          <Image
+            src={creatorMealprep}
+            alt="Meal prep creator sample"
+            width={240}
+            height={294}
+            loading="eager"
+            class="absolute inset-0 h-full w-full object-cover object-[center_20%]"
+          />
+          <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(9,13,20,0.4)_0%,rgba(9,13,20,0.9)_100%)]" />
+          <div class="relative z-10 flex h-full flex-col justify-between p-3">
+            <span class="w-fit rounded-full bg-[rgba(9,13,20,0.68)] px-2 py-0.5 font-mono text-[10px] uppercase text-white/90">
+              Sample · Reels
+            </span>
+            <div>
+              <p class="mb-1.5 text-xs font-semibold text-white">5 lunches. $12.</p>
+              <span class="inline-block rounded-full bg-[var(--brand)] px-2 py-0.5 font-mono text-[10px] font-bold text-[var(--brand-ink)]">
+                3 Hooks
+              </span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <a
+        href="#lab"
+        class="mt-12 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-dim)] transition-colors hover:text-[var(--brand)]"
+      >
+        Scroll to explore
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M8 3v10M4 9l4 4 4-4" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('[data-hero-sample]').forEach((link) => {
+    link.addEventListener('click', () => {
+      const sample = link.dataset.heroSample;
+      if (sample === 'fitness' || sample === 'mealprep') {
+        window.dispatchEvent(
+          new CustomEvent('cloutiq:select-sample', { detail: { sample, mode: 'after' } })
+        );
+      }
+    });
+  });
+</script>

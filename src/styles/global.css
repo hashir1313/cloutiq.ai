@@ -1,0 +1,196 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme inline {
+  --font-display: var(--font-display), system-ui, sans-serif;
+  --font-sans: var(--font-sans), system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
+
+  --color-bg: var(--bg);
+  --color-elevated: var(--bg-elevated);
+  --color-surface: var(--bg-surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--ink-muted);
+  --color-dim: var(--ink-dim);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-cobalt: var(--brand-cobalt);
+  --color-ok: var(--ok);
+  --color-danger: var(--danger);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    line-height: 1.58;
+    font-variant-numeric: tabular-nums;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--brand);
+    color: var(--brand-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* Signature Hero Stage & Kinetic Elements */
+.hero-backdrop {
+  background:
+    radial-gradient(58% 48% at 50% 42%, rgba(37, 99, 235, 0.17) 0%, rgba(56, 189, 248, 0.06) 36%, rgba(9, 13, 20, 0) 76%),
+    var(--bg);
+}
+
+.hero-ribbon {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 24px 10px;
+  background-color: var(--brand);
+  color: var(--brand-ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  border-radius: 6px;
+  transform: rotate(-1.8deg);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.48);
+  animation: ribbon-enter 520ms var(--ease-out) both;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--brand);
+  color: var(--brand-ink);
+  font-weight: 700;
+  border-radius: 9999px;
+  transition: transform 180ms var(--ease-out), background-color 160ms ease;
+  white-space: nowrap;
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--border-strong);
+  color: var(--ink);
+  font-weight: 600;
+  border-radius: 9999px;
+  transition: border-color 160ms ease, background-color 160ms ease, transform 180ms var(--ease-out);
+  white-space: nowrap;
+}
+
+.btn-outline:active {
+  transform: scale(0.98);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+  color: var(--ink);
+  transition: color 160ms ease;
+}
+
+.btn-ghost svg {
+  transition: transform 180ms var(--ease-out);
+}
+
+/* Hover-only enhancements strictly gated to fine pointers */
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover {
+    background-color: var(--brand-hover);
+    transform: translateY(-1px);
+  }
+  .btn-outline:hover {
+    border-color: var(--brand);
+    background-color: rgba(56, 189, 248, 0.08);
+  }
+  .btn-ghost:hover {
+    color: var(--brand);
+  }
+  .btn-ghost:hover svg {
+    transform: translate(2px, -2px);
+  }
+  .creator-frame:hover {
+    transform: rotate(0deg) translateY(-6px) scale(1.025);
+    border-color: var(--brand);
+    z-index: 12;
+  }
+  .hook-option:hover {
+    border-color: var(--brand);
+    transform: translateY(-2px);
+  }
+}
+
+.creator-frame {
+  transition: transform 300ms var(--ease-out), border-color 200ms ease;
+}
+
+.hook-option {
+  transition: border-color 180ms ease, transform 180ms var(--ease-out);
+}
+
+/* Native <details> FAQ rotation */
+details.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+details.faq-item summary .faq-plus {
+  transition: transform 200ms var(--ease-out), color 160ms ease;
+}
+
+details.faq-item[open] summary .faq-plus {
+  transform: rotate(45deg);
+  color: var(--brand);
+}
+
+@keyframes ribbon-enter {
+  from {
+    opacity: 0;
+    transform: rotate(-1.8deg) scale(0.95) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-1.8deg) scale(1) translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
