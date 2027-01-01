@@ -251,6 +251,55 @@
   transition: border-color 180ms ease, transform 180ms var(--ease-out);
 }
 
+/* Scrolling Capability Ticker Bar below Hero */
+.ticker-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+  animation: ticker-scroll 34s linear infinite;
+}
+
+.ticker-group {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.t-item {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding-inline: 28px;
+}
+
+.t-sep {
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background-color: rgba(6, 17, 29, 0.34);
+  flex-shrink: 0;
+}
+
+@media (any-hover: hover) {
+  .ticker-bar:hover .ticker-track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes ticker-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-33.333333%, 0, 0);
+  }
+}
+
 /* Smooth, Interruptible FAQ Accordion */
 .faq-card .faq-plus {
   transition: transform 280ms var(--ease-out), color 200ms ease;
@@ -317,5 +366,22 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .ticker-track {
+    animation: none;
+    width: 100%;
+    justify-content: center;
+    padding-inline: 16px;
+  }
+
+  .ticker-group {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 10px;
+  }
+
+  .ticker-duplicate {
+    display: none;
   }
 }

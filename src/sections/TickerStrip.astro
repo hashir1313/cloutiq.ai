@@ -1,0 +1,48 @@
+---
+const TICKER_ITEMS = [
+  'Viral score 0-100',
+  'Hook strength',
+  'Retention curve',
+  '3 hook rewrites',
+  'B-roll suggestions',
+  'Caption generator',
+  '8 languages',
+  'TikTok · Reels · Shorts',
+  'Niche benchmarks',
+  'Distribution pack',
+] as const;
+---
+
+<section
+  class="ticker-bar relative w-full overflow-hidden bg-[var(--brand)] py-3.5 text-[var(--brand-ink)] select-none"
+  aria-label="Included capabilities"
+>
+  <div class="ticker-track">
+    <span class="ticker-group">
+      {TICKER_ITEMS.map((item) => (
+        <>
+          <span class="t-item">{item}</span>
+          <span class="t-sep" aria-hidden="true"></span>
+        </>
+      ))}
+    </span>
+
+    <span class="ticker-group ticker-duplicate" aria-hidden="true">
+      {TICKER_ITEMS.map((item) => (
+        <>
+          <span class="t-item">{item}</span>
+          <span class="t-sep"></span>
+        </>
+      ))}
+    </span>
+
+    <span class="ticker-group ticker-duplicate" aria-hidden="true">
+      {TICKER_ITEMS.map((item) => (
+        <>
+          <span class="t-item">{item}</span>
+          <span class="t-sep"></span>
+        </>
+      ))}
+    </span>
+  </div>
+</section>
