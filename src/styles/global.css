@@ -283,20 +283,21 @@
   overflow: hidden;
 }
 
-/* Monumental Outlined Footer Wordmark (paint-order hides variable-font internal stem overlaps) */
-.footer-wordmark {
-  font-size: clamp(4.2rem, 16vw, 12.8rem);
-  letter-spacing: 0.12em;
-  color: var(--bg);
-  -webkit-text-stroke: 2px rgba(186, 214, 247, 0.2);
-  paint-order: stroke fill;
-  transition: -webkit-text-stroke-color 360ms ease;
+/* Monumental Outlined Footer Wordmark with Cursor-Tracked Radial Gradient Stroke */
+.footer-svg-text {
+  font-family: var(--font-display);
+  font-size: 184px;
+  font-weight: 800;
+  letter-spacing: 22px;
 }
 
-@media (any-hover: hover) {
-  .footer-wordmark:hover {
-    -webkit-text-stroke-color: rgba(56, 189, 248, 0.42);
-  }
+.footer-svg-glow {
+  opacity: 0;
+  transition: opacity 280ms ease;
+}
+
+.footer-wordmark-wrap[data-active="true"] .footer-svg-glow {
+  opacity: 1;
 }
 
 @keyframes ribbon-enter {

@@ -34,9 +34,37 @@ export const NAV_LINKS: readonly NavItem[] = [
   { label: 'Pricing', href: '#pricing' },
 ] as const;
 
-export const FOOTER_LINKS: readonly NavItem[] = [
-  { label: 'Sample report', href: ROUTES.example },
-  { label: 'MCP setup', href: ROUTES.integrations },
-  { label: 'Privacy', href: ROUTES.privacy },
-  { label: 'Terms', href: ROUTES.terms },
+export interface FooterColumn {
+  heading: string;
+  links: readonly NavItem[];
+}
+
+export const FOOTER_COLUMNS: readonly FooterColumn[] = [
+  {
+    heading: 'Product',
+    links: [
+      { label: 'How it works', href: '#workflow' },
+      { label: 'Features', href: '#lab' },
+      { label: 'Pricing', href: '#pricing' },
+      { label: 'Use in Claude & ChatGPT', href: '#mcp' },
+      { label: 'Start free', href: ROUTES.register },
+    ],
+  },
+  {
+    heading: 'For teams',
+    links: [
+      { label: 'For agencies', href: '#pillars' },
+      { label: 'Team plan', href: '#pricing' },
+      { label: 'Log in', href: ROUTES.login },
+    ],
+  },
+  {
+    heading: 'Company',
+    links: [
+      { label: 'Sample report', href: ROUTES.example },
+      { label: 'Privacy', href: ROUTES.privacy },
+      { label: 'Terms', href: ROUTES.terms },
+      { label: 'Contact', href: ROUTES.teamEmail },
+    ],
+  },
 ] as const;
