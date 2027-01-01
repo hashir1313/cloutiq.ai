@@ -14,7 +14,7 @@ export const ROUTES = {
 
 export const SITE = {
   name: 'CloutIQ',
-  title: 'CloutIQ — Know if your short-form video will perform before you film',
+  title: 'CloutIQ',
   description:
     'Pre-production script intelligence for TikTok, Reels, YouTube Shorts, and YouTube. Get a 0–100 viral score, 3 niche hooks, a retention drop-off curve, and a full rewrite in about a minute.',
   url: 'https://cloutiq.ai',
