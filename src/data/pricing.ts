@@ -45,8 +45,8 @@ export const PRICING_TIERS: readonly PricingTier[] = [
     yearlyPrice: '$19',
     monthlySuffix: '/mo',
     yearlySuffix: '/mo',
-    monthlySub: 'Billed $29 monthly (or $19/mo billed $228/year). Cancel anytime.',
-    yearlySub: 'Billed $228/year (save 34% vs. $29/mo monthly). Cancel anytime.',
+    monthlySub: 'Billed $29 monthly. Cancel anytime.',
+    yearlySub: 'Billed $228/year. Cancel anytime.',
     features: [
       '100 script checks every month',
       '3 weekly scripts written in your voice',

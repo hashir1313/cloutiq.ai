@@ -2,15 +2,60 @@
 import { FOOTER_LINKS, SITE } from '@/data/site';
 ---
 
-<footer class="border-t border-[var(--border)] py-10 text-sm text-[var(--ink-dim)]">
-  <div class="mx-auto flex w-full max-w-[1140px] flex-wrap items-center justify-between gap-4 px-6">
-    <span>© {SITE.year} {SITE.name} · The pre-production intelligence layer for short-form video.</span>
-    <nav class="flex flex-wrap gap-6" aria-label="Footer">
-      {FOOTER_LINKS.map((link) => (
-        <a href={link.href} class="transition-colors hover:text-[var(--ink)]">
-          {link.label}
-        </a>
-      ))}
-    </nav>
+<footer class="border-t border-white/[0.08] pb-10 pt-10">
+  <div class="mx-auto w-full max-w-[1140px] px-6">
+    <!-- Top Row: Links Left · Crisp Metadata Right -->
+    <div class="flex flex-wrap items-start justify-between gap-8">
+      <nav class="flex flex-wrap items-center gap-6 text-sm text-[var(--ink-muted)]" aria-label="Footer">
+        {FOOTER_LINKS.map((link) => (
+          <a href={link.href} class="transition-colors hover:text-[var(--ink)]">
+            {link.label}
+          </a>
+        ))}
+      </nav>
+
+      <div class="flex flex-wrap gap-10">
+        <div>
+          <span class="block font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-dim)]">
+            Platforms
+          </span>
+          <span class="mt-1 block text-sm text-[var(--ink)]">TikTok · Reels · Shorts</span>
+        </div>
+        <div>
+          <span class="block font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-dim)]">
+            Languages
+          </span>
+          <span class="mt-1 block text-sm text-[var(--ink)]">8 Native · RTL Ready</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Monumental Outlined Brand Wordmark -->
+    <div class="my-12 overflow-hidden py-2 sm:my-16" aria-hidden="true">
+      <div class="footer-wordmark select-none text-center font-display font-extrabold uppercase leading-[0.88]">
+        {SITE.name}
+      </div>
+    </div>
+
+    <!-- Bottom Row: Copyright · Tagline · Back to Top -->
+    <div class="flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.06] pt-6 text-xs">
+      <span class="font-mono uppercase tracking-[0.12em] text-[var(--ink-dim)]">
+        © {SITE.year} {SITE.name}
+      </span>
+
+      <span class="font-mono uppercase tracking-[0.16em] text-[var(--ink-dim)]">
+        Know before you film
+      </span>
+
+      <a
+        href="#hero-stage"
+        class="inline-flex items-center gap-1.5 font-medium text-[var(--ink)] transition-colors hover:text-[var(--brand)]"
+      >
+        Back to top
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M8 13V3M4 7l4-4 4 4" />
+        </svg>
+      </a>
+    </div>
   </div>
 </footer>

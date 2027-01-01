@@ -37,7 +37,6 @@ export const NAV_LINKS: readonly NavItem[] = [
 export const FOOTER_LINKS: readonly NavItem[] = [
   { label: 'Sample report', href: ROUTES.example },
   { label: 'MCP setup', href: ROUTES.integrations },
-  { label: 'Earn 20%', href: ROUTES.partners },
   { label: 'Privacy', href: ROUTES.privacy },
   { label: 'Terms', href: ROUTES.terms },
 ] as const;

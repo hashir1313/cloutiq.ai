@@ -20,9 +20,9 @@ export default function McpShowcase() {
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-      {/* Example Chat — Clean Hierarchy, Zero Extra Taglines */}
-      <div className="flex flex-col justify-between gap-6 rounded-[22px] border border-white/[0.08] bg-[var(--bg-elevated)] p-6 sm:p-8">
-        <div className="flex flex-col gap-4">
+      {/* Example Chat — Centered Vertically to Match Setup Card Height */}
+      <div className="flex flex-col justify-center rounded-[22px] border border-white/[0.08] bg-[var(--bg-elevated)] p-6 sm:p-8">
+        <div className="flex flex-col gap-5">
           <div className="ml-auto max-w-[88%] rounded-2xl bg-[var(--bg-surface)] px-4 py-3.5 text-sm leading-relaxed text-[var(--ink)]">
             <span className="mb-1 block font-mono text-xs text-[var(--ink-dim)]">You</span>
             {MCP_EXAMPLE_CHAT.userPrompt}

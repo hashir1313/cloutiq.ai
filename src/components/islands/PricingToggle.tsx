@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Check } from 'lucide-react';
-import { PARTNER_HIGHLIGHT, PRICING_FOOTNOTE, PRICING_TIERS } from '@/data/pricing';
+import { PRICING_FOOTNOTE, PRICING_TIERS } from '@/data/pricing';
 import { cn } from '@/lib/cn';
 
 type BillingPeriod = 'monthly' | 'yearly';
@@ -22,7 +22,7 @@ export default function PricingToggle() {
         </div>
 
         <div
-          className="inline-flex rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] p-1"
+          className="inline-flex rounded-full border border-white/[0.08] bg-[var(--bg-elevated)] p-1"
           role="tablist"
           aria-label="Billing interval"
         >
@@ -69,10 +69,10 @@ export default function PricingToggle() {
             <div
               key={tier.id}
               className={cn(
-                'flex flex-col justify-between gap-7 rounded-[20px] border p-7',
+                'flex flex-col justify-between gap-7 rounded-[22px] border p-7',
                 tier.featured
                   ? 'border-[var(--brand)] bg-[linear-gradient(180deg,var(--brand-soft)_0%,var(--bg-elevated)_46%)]'
-                  : 'border-[var(--border)] bg-[var(--bg-elevated)]'
+                  : 'border-white/[0.08] bg-[var(--bg-elevated)]'
               )}
             >
               <div>
@@ -130,38 +130,6 @@ export default function PricingToggle() {
       </div>
 
       <p className="mt-5 text-center text-xs text-[var(--ink-dim)]">{PRICING_FOOTNOTE}</p>
-
-      {/* Compact Partner Line Directly Integrated (No Extra Bloated Section) */}
-      <div
-        id="partners"
-        className="mt-10 grid grid-cols-1 items-center gap-6 rounded-[20px] border border-[var(--border)] bg-[var(--bg-elevated)] px-7 py-6 lg:grid-cols-[minmax(0,1fr)_auto_auto]"
-      >
-        <div>
-          <h3 className="font-display text-xl font-extrabold tracking-[-0.02em]">
-            {PARTNER_HIGHLIGHT.heading}
-          </h3>
-          <p className="mt-1 max-w-md text-sm text-[var(--ink-muted)]">{PARTNER_HIGHLIGHT.summary}</p>
-        </div>
-
-        <div className="flex flex-wrap gap-7">
-          {PARTNER_HIGHLIGHT.stats.map((stat) => (
-            <div key={stat.label}>
-              <strong className="block font-display text-2xl font-extrabold leading-tight text-[var(--brand)]">
-                {stat.value}
-              </strong>
-              <span className="text-xs text-[var(--ink-muted)]">{stat.label}</span>
-            </div>
-          ))}
-        </div>
-
-        <a
-          href={PARTNER_HIGHLIGHT.ctaHref}
-          data-cta="partner-terms"
-          className="btn-outline w-fit px-5 py-2.5 text-sm"
-        >
-          {PARTNER_HIGHLIGHT.ctaLabel}
-        </a>
-      </div>
     </div>
   );
 }
