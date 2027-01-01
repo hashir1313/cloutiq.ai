@@ -22,7 +22,7 @@ export default function PricingToggle() {
         </div>
 
         <div
-          className="inline-flex rounded-full border border-[var(--border)] bg-[var(--bg-inset)] p-1"
+          className="glass-well inline-flex rounded-full p-1"
           role="tablist"
           aria-label="Billing interval"
         >
@@ -69,10 +69,8 @@ export default function PricingToggle() {
             <div
               key={tier.id}
               className={cn(
-                'flex flex-col justify-between gap-7 rounded-[22px] border p-7',
-                tier.featured
-                  ? 'border-[var(--brand-text)] bg-[linear-gradient(180deg,var(--brand-soft)_0%,var(--bg-elevated)_46%)]'
-                  : 'border-[var(--border)] bg-[var(--bg-elevated)]'
+                'flex flex-col justify-between gap-7 rounded-[22px] p-7',
+                tier.featured ? 'glass-panel-featured' : 'glass-panel'
               )}
             >
               <div>

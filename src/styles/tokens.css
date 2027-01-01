@@ -9,16 +9,42 @@
   --bg-inset: #0B1019;
 
   /* Semantic Borders & Subtle Fills */
-  --border: rgba(186, 214, 247, 0.11);
-  --border-subtle: rgba(186, 214, 247, 0.08);
+  --border: rgba(186, 214, 247, 0.12);
+  --border-subtle: rgba(186, 214, 247, 0.09);
   --border-strong: rgba(186, 214, 247, 0.24);
   --fill-subtle: rgba(255, 255, 255, 0.07);
-  --fill-active: rgba(255, 255, 255, 0.09);
+  --fill-active: rgba(255, 255, 255, 0.11);
+
+  /* Optical Frosted Glass Surfaces */
+  --glass-bg: linear-gradient(
+    155deg,
+    rgba(28, 42, 66, 0.56) 0%,
+    rgba(14, 22, 36, 0.42) 100%
+  );
+  --glass-bg-featured: linear-gradient(
+    160deg,
+    rgba(56, 189, 248, 0.18) 0%,
+    rgba(22, 35, 58, 0.54) 48%,
+    rgba(12, 20, 34, 0.48) 100%
+  );
+  --glass-well: rgba(9, 13, 20, 0.48);
+  --glass-border: rgba(210, 232, 255, 0.14);
+  --glass-border-featured: rgba(56, 189, 248, 0.44);
+  --glass-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(56, 189, 248, 0.05),
+    0 24px 54px -20px rgba(0, 0, 0, 0.56);
+  --glass-shadow-featured:
+    inset 0 1px 0 rgba(125, 211, 252, 0.3),
+    0 28px 60px -18px rgba(2, 132, 199, 0.24);
+  --glass-blur: blur(24px) saturate(160%);
+  --orb-sky: rgba(56, 189, 248, 0.16);
+  --orb-cobalt: rgba(37, 99, 235, 0.2);
 
   /* Typography */
   --ink: #EEF4FB;
-  --ink-muted: #94A6BD;
-  --ink-dim: #7387A1;
+  --ink-muted: #98AAC2;
+  --ink-dim: #778CA6;
 
   /* Brand Sky Blue (vivid fills vs WCAG AA text) */
   --brand: #38BDF8;
@@ -27,11 +53,11 @@
   --brand-text: #38BDF8;
   --brand-cobalt: #2563EB;
   --brand-surface: rgba(56, 189, 248, 0.12);
-  --brand-soft: rgba(56, 189, 248, 0.07);
-  --brand-tint: rgba(56, 189, 248, 0.03);
+  --brand-soft: rgba(56, 189, 248, 0.09);
+  --brand-tint: rgba(56, 189, 248, 0.04);
   --brand-border: rgba(56, 189, 248, 0.34);
   --brand-guide: rgba(56, 189, 248, 0.5);
-  --grid-line: rgba(186, 214, 247, 0.08);
+  --grid-line: rgba(186, 214, 247, 0.1);
 
   /* Semantic Status */
   --ok: #34D399;
@@ -41,25 +67,26 @@
   --danger-surface: rgba(248, 113, 113, 0.12);
 
   /* Chrome & Depth */
-  --nav-bg: rgba(19, 25, 36, 0.96);
-  --nav-border: rgba(255, 255, 255, 0.09);
+  --nav-bg: rgba(15, 23, 38, 0.58);
+  --nav-border: rgba(210, 232, 255, 0.15);
   --nav-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 14px 36px rgba(0, 0, 0, 0.56),
-    0 4px 12px rgba(0, 0, 0, 0.34);
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 rgba(56, 189, 248, 0.06),
+    0 18px 42px -12px rgba(0, 0, 0, 0.58);
   --hero-glow: radial-gradient(
     58% 48% at 50% 46%,
-    rgba(37, 99, 235, 0.17) 0%,
-    rgba(56, 189, 248, 0.06) 36%,
+    rgba(37, 99, 235, 0.2) 0%,
+    rgba(56, 189, 248, 0.08) 38%,
     rgba(9, 13, 20, 0) 76%
   );
   --ribbon-shadow: 0 20px 44px rgba(0, 0, 0, 0.48);
-  --photo-border: rgba(255, 255, 255, 0.15);
+  --photo-border: rgba(255, 255, 255, 0.18);
   --photo-shadow: 0 24px 50px rgba(0, 0, 0, 0.52);
-  --final-cta-glow: radial-gradient(
-    65% 100% at 50% 0%,
-    rgba(56, 189, 248, 0.14) 0%,
-    var(--bg-elevated) 70%
+  --final-cta-glow: linear-gradient(
+    160deg,
+    rgba(56, 189, 248, 0.18) 0%,
+    rgba(22, 34, 56, 0.56) 54%,
+    rgba(13, 20, 34, 0.46) 100%
   );
 
   /* Footer Monumental Wordmark */
@@ -76,22 +103,48 @@ html.light {
 
   /* Dual-Tone Alternating Section Grounds */
   --bg: #FFFFFF;
-  --bg-alt: #F1F5FA;
+  --bg-alt: #EEF4FA;
   --bg-elevated: #FFFFFF;
-  --bg-surface: #E9EFF7;
-  --bg-inset: #F4F7FB;
+  --bg-surface: rgba(233, 241, 250, 0.72);
+  --bg-inset: #F4F8FC;
 
   /* Semantic Borders & Subtle Fills */
-  --border: rgba(11, 19, 32, 0.11);
+  --border: rgba(11, 19, 32, 0.1);
   --border-subtle: rgba(11, 19, 32, 0.08);
-  --border-strong: rgba(11, 19, 32, 0.2);
+  --border-strong: rgba(11, 19, 32, 0.18);
   --fill-subtle: rgba(11, 19, 32, 0.06);
   --fill-active: rgba(11, 19, 32, 0.09);
 
-  /* Typography (WCAG AA+ on #FFFFFF and #F1F5FA) */
+  /* Optical Frosted Glass Surfaces (Apple-style luminous daylight glass) */
+  --glass-bg: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.74) 0%,
+    rgba(244, 249, 255, 0.54) 100%
+  );
+  --glass-bg-featured: linear-gradient(
+    160deg,
+    rgba(56, 189, 248, 0.2) 0%,
+    rgba(255, 255, 255, 0.78) 52%,
+    rgba(236, 247, 255, 0.64) 100%
+  );
+  --glass-well: rgba(236, 243, 251, 0.62);
+  --glass-border: rgba(255, 255, 255, 0.86);
+  --glass-border-featured: rgba(2, 132, 199, 0.36);
+  --glass-shadow:
+    0 0 0 1px rgba(11, 19, 32, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 20px 46px -20px rgba(11, 19, 32, 0.14);
+  --glass-shadow-featured:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 24px 52px -18px rgba(2, 132, 199, 0.2);
+  --glass-blur: blur(24px) saturate(180%);
+  --orb-sky: rgba(56, 189, 248, 0.24);
+  --orb-cobalt: rgba(37, 99, 235, 0.14);
+
+  /* Typography (WCAG AA+ over frosted glass) */
   --ink: #0B1320;
-  --ink-muted: #475870;
-  --ink-dim: #5A6E87;
+  --ink-muted: #42546B;
+  --ink-dim: #556982;
 
   /* Brand Sky Blue (vivid fills + AA-compliant Sky 600 text) */
   --brand: #38BDF8;
@@ -100,13 +153,13 @@ html.light {
   --brand-text: #0284C7;
   --brand-cobalt: #2563EB;
   --brand-surface: rgba(2, 132, 199, 0.1);
-  --brand-soft: rgba(56, 189, 248, 0.1);
-  --brand-tint: rgba(56, 189, 248, 0.05);
-  --brand-border: rgba(2, 132, 199, 0.32);
+  --brand-soft: rgba(56, 189, 248, 0.12);
+  --brand-tint: rgba(56, 189, 248, 0.06);
+  --brand-border: rgba(2, 132, 199, 0.3);
   --brand-guide: rgba(2, 132, 199, 0.45);
   --grid-line: rgba(11, 19, 32, 0.1);
 
-  /* Semantic Status (WCAG AA+ on light surfaces) */
+  /* Semantic Status (WCAG AA+ on frosted light surfaces) */
   --ok: #059669;
   --ok-surface: rgba(5, 150, 105, 0.1);
   --danger: #DC2626;
@@ -114,25 +167,26 @@ html.light {
   --danger-surface: rgba(220, 38, 38, 0.1);
 
   /* Chrome & Depth */
-  --nav-bg: rgba(255, 255, 255, 0.94);
-  --nav-border: rgba(11, 19, 32, 0.1);
+  --nav-bg: rgba(255, 255, 255, 0.64);
+  --nav-border: rgba(255, 255, 255, 0.85);
   --nav-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 12px 32px rgba(11, 19, 32, 0.1),
-    0 2px 8px rgba(11, 19, 32, 0.05);
+    0 0 0 1px rgba(11, 19, 32, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 16px 38px -12px rgba(11, 19, 32, 0.16);
   --hero-glow: radial-gradient(
     58% 48% at 50% 46%,
-    rgba(56, 189, 248, 0.16) 0%,
-    rgba(37, 99, 235, 0.05) 38%,
+    rgba(56, 189, 248, 0.2) 0%,
+    rgba(37, 99, 235, 0.07) 38%,
     rgba(255, 255, 255, 0) 76%
   );
   --ribbon-shadow: 0 16px 34px rgba(11, 19, 32, 0.14);
-  --photo-border: rgba(11, 19, 32, 0.12);
+  --photo-border: rgba(255, 255, 255, 0.65);
   --photo-shadow: 0 20px 44px rgba(11, 19, 32, 0.18);
-  --final-cta-glow: radial-gradient(
-    65% 100% at 50% 0%,
-    rgba(56, 189, 248, 0.18) 0%,
-    #F4F8FD 72%
+  --final-cta-glow: linear-gradient(
+    160deg,
+    rgba(56, 189, 248, 0.22) 0%,
+    rgba(255, 255, 255, 0.78) 56%,
+    rgba(236, 247, 255, 0.68) 100%
   );
 
   /* Footer Monumental Wordmark */

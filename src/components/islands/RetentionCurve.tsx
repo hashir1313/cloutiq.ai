@@ -107,7 +107,7 @@ export default function RetentionCurve() {
       onKeyDown={handleKeyDown}
       role="region"
       aria-label="Interactive predicted retention curve. Move across the chart or use left and right arrow keys to inspect timestamps."
-      className="rounded-[22px] border border-[var(--border)] bg-[var(--bg-elevated)] p-6 sm:p-8"
+      className="glass-panel rounded-[22px] p-6 sm:p-8"
     >
       {/* Clean Live Readout Header */}
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">

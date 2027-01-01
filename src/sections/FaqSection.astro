@@ -2,7 +2,7 @@
 import { FAQ_ITEMS } from '@/data/faq';
 ---
 
-<section id="faq" class="border-t border-[var(--border)] bg-[var(--bg-alt)] py-20 sm:py-28">
+<section id="faq" class="glass-stage border-t border-[var(--border)] bg-[var(--bg-alt)] py-20 sm:py-28">
   <div class="mx-auto w-full max-w-[1140px] px-6">
     <div class="mb-10 max-w-xl">
       <h2 class="text-3xl font-extrabold leading-[1.07] tracking-[-0.03em] sm:text-5xl">
@@ -16,7 +16,7 @@ import { FAQ_ITEMS } from '@/data/faq';
         const panelId = `faq-panel-${idx}`;
         return (
           <div
-            class="faq-card rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] transition-colors"
+            class="faq-card glass-panel rounded-2xl transition-colors"
             data-open={isOpen ? 'true' : 'false'}
           >
             <button

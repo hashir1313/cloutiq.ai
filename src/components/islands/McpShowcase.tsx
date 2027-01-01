@@ -21,7 +21,7 @@ export default function McpShowcase() {
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
       {/* Example Chat — Centered Vertically to Match Setup Card Height */}
-      <div className="flex flex-col justify-center rounded-[22px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 sm:p-8">
+      <div className="glass-panel flex flex-col justify-center rounded-[22px] p-6 sm:p-8">
         <div className="flex flex-col gap-5">
           <div className="ml-auto max-w-[88%] rounded-2xl bg-[var(--bg-surface)] px-4 py-3.5 text-sm leading-relaxed text-[var(--ink)]">
             <span className="mb-1 block font-mono text-xs text-[var(--ink-dim)]">You</span>
@@ -31,7 +31,7 @@ export default function McpShowcase() {
           <div className="rounded-2xl border border-[var(--brand-border)] bg-[var(--brand-soft)] px-4 py-4 text-sm leading-relaxed text-[var(--ink)]">
             <span className="mb-1.5 block font-mono text-xs font-semibold text-[var(--brand-text)]">Claude</span>
             <p className="text-[var(--ink-muted)]">{MCP_EXAMPLE_CHAT.assistantLead}</p>
-            <p className="mt-3 rounded-xl bg-[var(--bg-inset)] px-3.5 py-2.5 font-medium text-[var(--ink)]">
+            <p className="glass-well mt-3 rounded-xl px-3.5 py-2.5 font-medium text-[var(--ink)]">
               {MCP_EXAMPLE_CHAT.rewrittenHook}
             </p>
           </div>
@@ -39,7 +39,7 @@ export default function McpShowcase() {
       </div>
 
       {/* Platform Switcher — Fixed Code Container Height Across All AI Clients */}
-      <div className="flex flex-col justify-between gap-5 rounded-[22px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 sm:p-8">
+      <div className="glass-panel flex flex-col justify-between gap-5 rounded-[22px] p-6 sm:p-8">
         <div>
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap gap-1" role="tablist" aria-label="AI client">
@@ -81,7 +81,7 @@ export default function McpShowcase() {
             </button>
           </div>
 
-          <pre className="h-[188px] overflow-auto whitespace-pre-wrap break-words rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-4 font-mono text-xs leading-relaxed text-[var(--ink)]">
+          <pre className="glass-well h-[188px] overflow-auto whitespace-pre-wrap break-words rounded-xl p-4 font-mono text-xs leading-relaxed text-[var(--ink)]">
             {current.snippet}
           </pre>
 

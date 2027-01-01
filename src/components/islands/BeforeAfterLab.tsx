@@ -24,7 +24,7 @@ export default function BeforeAfterLab() {
 
   return (
     <div
-      className="overflow-hidden rounded-[22px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)]"
+      className="glass-panel overflow-hidden rounded-[22px]"
       aria-live="polite"
     >
       {/* Clean Single-Accent Header Bar */}
@@ -54,7 +54,7 @@ export default function BeforeAfterLab() {
         </div>
 
         <div
-          className="inline-flex rounded-full border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-1"
+          className="glass-well inline-flex rounded-full p-1"
           role="tablist"
           aria-label="Before or after CloutIQ rewrite"
         >

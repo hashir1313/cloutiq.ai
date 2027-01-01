@@ -84,9 +84,9 @@
   background-color: transparent;
   transform: translate3d(0, 0, 0);
   transition:
-    transform 420ms var(--ease-out),
-    background-color 320ms ease,
-    border-color 320ms ease;
+    transform 400ms var(--ease-out),
+    background-color 200ms ease,
+    border-color 200ms ease;
 }
 
 .nav-capsule::after {
@@ -103,8 +103,8 @@
 .nav-capsule[data-scrolled="true"] {
   border-color: var(--nav-border);
   background-color: var(--nav-bg);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(26px) saturate(185%);
+  -webkit-backdrop-filter: blur(26px) saturate(185%);
   transform: translate3d(0, 6px, 0);
 }
 
@@ -321,6 +321,58 @@ html.light .theme-toggle .icon-moon {
   to {
     transform: translate3d(-33.333333%, 0, 0);
   }
+}
+
+/* Optical Translucent Glassmorphism Panels & Ambient Atmospheric Light */
+.glass-stage {
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+}
+
+.glass-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(38% 48% at 18% 58%, var(--orb-sky) 0%, transparent 70%),
+    radial-gradient(42% 52% at 84% 42%, var(--orb-cobalt) 0%, transparent 72%);
+}
+
+.glass-stage-alt::before {
+  background:
+    radial-gradient(40% 50% at 80% 56%, var(--orb-sky) 0%, transparent 70%),
+    radial-gradient(38% 48% at 16% 36%, var(--orb-cobalt) 0%, transparent 72%);
+}
+
+.glass-panel {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+}
+
+.glass-panel-featured {
+  background: var(--glass-bg-featured);
+  border: 1px solid var(--glass-border-featured);
+  box-shadow: var(--glass-shadow-featured);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+}
+
+.glass-well {
+  background-color: var(--glass-well);
+  border: 1px solid var(--border-subtle);
+}
+
+.glass-pill {
+  background-color: rgba(9, 13, 20, 0.46);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
 }
 
 /* Smooth, Interruptible FAQ Accordion */
