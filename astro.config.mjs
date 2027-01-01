@@ -38,5 +38,14 @@ export default defineConfig({
       subsets: ['latin'],
       fallbacks: ['ui-monospace', 'monospace'],
     },
+    {
+      provider: fontProviders.google(),
+      name: 'IBM Plex Sans Arabic',
+      cssVariable: '--font-arabic',
+      weights: [400, 500, 600],
+      styles: ['normal'],
+      subsets: ['arabic'],
+      fallbacks: ['system-ui', 'sans-serif'],
+    },
   ],
 });

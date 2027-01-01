@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, Check, Copy } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { SCRIPT_SAMPLES, type LabMode, type SampleId } from '@/data/samples';
 import { ROUTES } from '@/data/site';
 import { cn } from '@/lib/cn';
@@ -7,7 +7,6 @@ import { cn } from '@/lib/cn';
 export default function BeforeAfterLab() {
   const [sampleId, setSampleId] = useState<SampleId>('fitness');
   const [mode, setMode] = useState<LabMode>('after');
-  const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
 
   useEffect(() => {
     const onSelect = (event: Event) => {
@@ -21,26 +20,17 @@ export default function BeforeAfterLab() {
 
   const current = SCRIPT_SAMPLES[sampleId];
   const view = current[mode];
-
-  const handleCopyHook = (hook: string, index: number) => {
-    if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      navigator.clipboard.writeText(hook).catch(() => {});
-    }
-    setCopiedIndex(index);
-    window.setTimeout(() => {
-      setCopiedIndex((prev) => (prev === index ? null : prev));
-    }, 1600);
-  };
+  const supportingMeters = view.meters.filter((m) => m.label !== view.scoreLabel);
 
   return (
     <div
-      className="overflow-hidden rounded-[20px] border border-[var(--border)] bg-[var(--bg-elevated)]"
+      className="overflow-hidden rounded-[22px] border border-white/[0.08] bg-[var(--bg-elevated)]"
       aria-live="polite"
     >
-      {/* Minimal Lab Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] bg-[var(--bg-surface)] px-5 py-3.5 sm:px-6">
+      {/* Clean Single-Accent Header Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.07] px-6 py-4 sm:px-8">
         <div
-          className="inline-flex rounded-full border border-[var(--border)] bg-[var(--bg)] p-1"
+          className="flex items-center gap-1"
           role="tablist"
           aria-label="Sample script"
         >
@@ -52,10 +42,10 @@ export default function BeforeAfterLab() {
               aria-selected={sampleId === id}
               onClick={() => setSampleId(id)}
               className={cn(
-                'rounded-full px-4 py-1.5 text-xs font-semibold transition-colors sm:text-sm',
+                'rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors',
                 sampleId === id
-                  ? 'bg-[var(--brand)] text-[var(--brand-ink)]'
-                  : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
+                  ? 'bg-white/[0.08] text-[var(--ink)]'
+                  : 'text-[var(--ink-dim)] hover:text-[var(--ink-muted)]'
               )}
             >
               {SCRIPT_SAMPLES[id].tabLabel}
@@ -64,7 +54,7 @@ export default function BeforeAfterLab() {
         </div>
 
         <div
-          className="inline-flex rounded-full border border-[var(--border)] bg-[var(--bg)] p-1"
+          className="inline-flex rounded-full border border-white/[0.08] bg-[var(--bg)] p-1"
           role="tablist"
           aria-label="Before or after CloutIQ rewrite"
         >
@@ -80,7 +70,7 @@ export default function BeforeAfterLab() {
                 : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
             )}
           >
-            Before CloutIQ
+            Before
           </button>
           <button
             type="button"
@@ -94,25 +84,25 @@ export default function BeforeAfterLab() {
                 : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
             )}
           >
-            After Rewrite
+            After rewrite
           </button>
         </div>
       </div>
 
-      {/* Two-Column Core Comparison */}
-      <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_0.9fr]">
-        {/* Left: Script & Diagnosis */}
-        <div className="flex flex-col justify-between gap-7 border-b border-[var(--border)] p-6 sm:p-8 lg:border-b-0 lg:border-r">
+      {/* Primary Two-Column Stage — Zero Nested Boxes */}
+      <div className="grid grid-cols-1 lg:grid-cols-[1.3fr_0.85fr]">
+        {/* Left: Script Focus */}
+        <div className="flex flex-col justify-between gap-8 border-b border-white/[0.07] p-7 sm:p-10 lg:border-b-0 lg:border-r">
           <div>
-            <p className="mb-4 font-mono text-xs text-[var(--ink-dim)]">
-              {current.metaLabel}
+            <p className="mb-5 font-mono text-xs text-[var(--ink-dim)]">
+              Sample · {current.tabLabel}
             </p>
-            <div className="text-lg leading-relaxed text-[var(--ink)] sm:text-xl">
+            <div className="text-xl leading-[1.52] tracking-[-0.01em] text-[var(--ink)] sm:text-2xl">
               {view.segments.map((seg, i) =>
                 seg.type === 'cue' ? (
                   <span
                     key={i}
-                    className="mx-0.5 my-1 inline-block rounded-md bg-[var(--brand-surface)] px-2 py-0.5 align-baseline font-mono text-xs text-[var(--brand)]"
+                    className="mx-1 my-1 inline-block rounded-md bg-white/[0.05] px-2 py-0.5 align-middle font-mono text-xs tracking-normal text-[var(--ink-muted)]"
                   >
                     {seg.value}
                   </span>
@@ -123,48 +113,47 @@ export default function BeforeAfterLab() {
             </div>
           </div>
 
-          <p className="rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3.5 text-sm leading-relaxed text-[var(--ink-muted)]">
-            <strong className="font-semibold text-[var(--ink)]">{view.diagnosisLead}</strong>{' '}
+          <p className="border-t border-white/[0.07] pt-5 text-sm leading-relaxed text-[var(--ink-muted)]">
+            <span className="font-semibold text-[var(--ink)]">{view.diagnosisLead}</span>{' '}
             {view.diagnosisBody}
           </p>
         </div>
 
-        {/* Right: Focal Score + Compositor-Only Meters */}
-        <div className="flex flex-col justify-between gap-6 p-6 sm:p-8">
-          <div className="flex items-end justify-between border-b border-[var(--border)] pb-5">
-            <div>
-              <p className="mb-1 font-mono text-xs text-[var(--ink-dim)]">{view.scoreLabel}</p>
-              <div
+        {/* Right: Single Hero Score + 3 Quiet Supporting Metrics */}
+        <div className="flex flex-col justify-between gap-8 p-7 sm:p-10">
+          <div>
+            <p className="font-mono text-xs text-[var(--ink-dim)]">{view.scoreLabel}</p>
+            <div className="mt-2 flex items-baseline gap-3">
+              <span
                 className={cn(
-                  'font-display text-5xl font-extrabold leading-none tracking-[-0.04em] transition-colors duration-200 sm:text-6xl',
+                  'font-display text-6xl font-extrabold leading-none tracking-[-0.04em] transition-colors duration-200',
                   view.isStrong ? 'text-[var(--brand)]' : 'text-[var(--danger)]'
                 )}
               >
                 {view.bigScore}
-              </div>
+              </span>
+              <span className="font-mono text-sm text-[var(--ink-dim)]">/ 100</span>
             </div>
-            <span
+            <p
               className={cn(
-                'rounded-full px-3 py-1 font-mono text-xs font-semibold',
-                view.isStrong
-                  ? 'bg-[var(--ok-surface)] text-[var(--ok)]'
-                  : 'bg-[var(--danger-surface)] text-[var(--danger)]'
+                'mt-2 text-sm font-medium',
+                view.isStrong ? 'text-[var(--ok)]' : 'text-[var(--danger)]'
               )}
             >
               {view.verdict}
-            </span>
+            </p>
           </div>
 
           <div className="flex flex-col gap-4">
-            {view.meters.map((meter) => (
+            {supportingMeters.map((meter) => (
               <div key={meter.label}>
                 <div className="mb-1.5 flex justify-between text-sm">
                   <span className="text-[var(--ink-muted)]">{meter.label}</span>
-                  <span className="font-mono font-semibold text-[var(--ink)]">
+                  <span className="font-mono text-xs font-semibold text-[var(--ink)]">
                     {meter.display}
                   </span>
                 </div>
-                <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/8">
+                <div className="h-1 w-full overflow-hidden rounded-full bg-white/[0.07]">
                   <div
                     style={{
                       transform: `scaleX(${meter.pct / 100})`,
@@ -180,60 +169,17 @@ export default function BeforeAfterLab() {
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-            <span className="font-mono text-xs text-[var(--ink-dim)]">
-              AI structural estimate, not a view guarantee.
-            </span>
+          <div className="flex items-center justify-between gap-4 border-t border-white/[0.07] pt-5">
+            <span className="text-xs text-[var(--ink-dim)]">AI structural estimate</span>
             <a
               href={ROUTES.register}
               data-cta="lab-score-own"
-              className="btn-primary px-5 py-2.5 text-sm"
+              className="btn-ghost text-sm text-[var(--brand)]"
             >
-              Score yours free
+              Score your script
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
-        </div>
-      </div>
-
-      {/* Attached 3 Click-to-Copy Hooks */}
-      <div className="border-t border-[var(--border)] bg-[var(--brand-tint)] px-6 py-5 sm:px-8 sm:py-6">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-[var(--ink-muted)]">
-          <span>3 niche-voice hook rewrites generated by CloutIQ</span>
-          <span className="text-[var(--ink-dim)]">Click any hook to copy</span>
-        </div>
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
-          {current.hooks.map((hook, idx) => {
-            const isCopied = copiedIndex === idx;
-            return (
-              <button
-                key={hook}
-                type="button"
-                onClick={() => handleCopyHook(hook, idx)}
-                className="hook-option flex flex-col justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4 text-left"
-              >
-                <span className="text-sm leading-snug text-[var(--ink)]">“{hook}”</span>
-                <span
-                  className={cn(
-                    'inline-flex items-center gap-1.5 font-mono text-xs',
-                    isCopied ? 'text-[var(--ok)]' : 'text-[var(--brand)]'
-                  )}
-                >
-                  {isCopied ? (
-                    <>
-                      <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                      Copied
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                      Copy hook
-                    </>
-                  )}
-                </span>
-              </button>
-            );
-          })}
         </div>
       </div>
     </div>

@@ -151,9 +151,9 @@ export const SCRIPT_SAMPLES: Record<SampleId, SampleCase> = {
 
 export interface RetentionPoint {
   time: string;
-  x: number;
-  rewriteY: number;
-  originalY: number;
+  seconds: number;
+  rewritePct: number;
+  originalPct: number;
   title: string;
   detail: string;
 }
@@ -161,55 +161,55 @@ export interface RetentionPoint {
 export const RETENTION_POINTS: readonly RetentionPoint[] = [
   {
     time: '0:03',
-    x: 96,
-    rewriteY: 41,
-    originalY: 112,
-    title: '0:03 · Scroll-stop threshold',
+    seconds: 3,
+    rewritePct: 91,
+    originalPct: 48,
+    title: 'Scroll-stop threshold',
     detail:
-      'Original drops sharply during “Hey guys, so today…”. Rewrite opens with contrarian tension + proof, keeping viewers past second 3.',
+      'Original loses half its viewers during “Hey guys, so today…”. Rewrite opens with contrarian tension and proof.',
   },
   {
     time: '0:08',
-    x: 184,
-    rewriteY: 54,
-    originalY: 145,
-    title: '0:08 · Proof check',
+    seconds: 8,
+    rewritePct: 82,
+    originalPct: 31,
+    title: 'Proof check',
     detail:
       'Showing concrete visual proof right after the hook stops second-wave skepticism drop-off.',
   },
   {
     time: '0:15',
-    x: 274,
-    rewriteY: 64,
-    originalY: 158,
-    title: '0:15 · Pattern interrupt',
+    seconds: 15,
+    rewritePct: 75,
+    originalPct: 22,
+    title: 'Pattern interrupt',
     detail:
       'A visual cut and timed on-screen text beat reset attention before pacing flattens.',
   },
   {
     time: '0:24',
-    x: 364,
-    rewriteY: 72,
-    originalY: 165,
-    title: '0:24 · Value escalation',
+    seconds: 24,
+    rewritePct: 69,
+    originalPct: 18,
+    title: 'Value escalation',
     detail:
       'Every sentence advances the core promise instead of meandering backstory.',
   },
   {
     time: '0:35',
-    x: 454,
-    rewriteY: 79,
-    originalY: 171,
-    title: '0:35 · Payoff beat',
+    seconds: 35,
+    rewritePct: 64,
+    originalPct: 14,
+    title: 'Payoff beat',
     detail:
       'Delivers the exact number and visual reveal set up in line one on an audio snap.',
   },
   {
     time: '0:45',
-    x: 536,
-    rewriteY: 86,
-    originalY: 176,
-    title: '0:45 · Comment trigger',
+    seconds: 45,
+    rewritePct: 59,
+    originalPct: 11,
+    title: 'Comment trigger',
     detail:
       'A specific reply prompt turns passive viewers into comments and saves.',
   },
@@ -256,5 +256,5 @@ export const MCP_EXAMPLE_CHAT = {
   assistantLead:
     "It scores 58 out of 100. The hook is the weakest part, because the first line doesn't say why to keep watching. Here is a stronger opening:",
   rewrittenHook: '“I stopped buying coffee for 30 days. This is what I missed.”',
-  disclaimer: 'Example chat · Same account and same check balance as cloutiq.ai',
+  disclaimer: 'Example chat',
 } as const;

@@ -20,35 +20,29 @@ export default function McpShowcase() {
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-      {/* Example Chat */}
-      <div className="flex flex-col justify-between gap-5 rounded-[20px] border border-[var(--border)] bg-[var(--bg-elevated)] p-6 sm:p-7">
-        <div className="flex flex-col gap-3.5">
-          <div className="ml-auto max-w-[90%] rounded-2xl border border-[var(--border)] bg-[var(--bg-surface)] px-4 py-3.5 text-sm leading-relaxed text-[var(--ink)]">
-            <span className="mb-1 block font-mono text-xs text-[var(--ink-dim)]">
-              You
-            </span>
+      {/* Example Chat — Clean Hierarchy, Zero Extra Taglines */}
+      <div className="flex flex-col justify-between gap-6 rounded-[22px] border border-white/[0.08] bg-[var(--bg-elevated)] p-6 sm:p-8">
+        <div className="flex flex-col gap-4">
+          <div className="ml-auto max-w-[88%] rounded-2xl bg-[var(--bg-surface)] px-4 py-3.5 text-sm leading-relaxed text-[var(--ink)]">
+            <span className="mb-1 block font-mono text-xs text-[var(--ink-dim)]">You</span>
             {MCP_EXAMPLE_CHAT.userPrompt}
           </div>
 
           <div className="rounded-2xl border border-[var(--brand-border)] bg-[var(--brand-soft)] px-4 py-4 text-sm leading-relaxed text-[var(--ink)]">
-            <span className="mb-1.5 block font-mono text-xs text-[var(--brand)]">
-              Claude · Using CloutIQ MCP
-            </span>
+            <span className="mb-1.5 block font-mono text-xs text-[var(--brand)]">Claude</span>
             <p className="text-[var(--ink-muted)]">{MCP_EXAMPLE_CHAT.assistantLead}</p>
-            <p className="mt-3 rounded-xl bg-[var(--bg)] px-3.5 py-2.5 font-semibold text-[var(--ink)]">
+            <p className="mt-3 rounded-xl bg-[var(--bg)] px-3.5 py-2.5 font-medium text-[var(--ink)]">
               {MCP_EXAMPLE_CHAT.rewrittenHook}
             </p>
           </div>
         </div>
-
-        <p className="font-mono text-xs text-[var(--ink-dim)]">{MCP_EXAMPLE_CHAT.disclaimer}</p>
       </div>
 
-      {/* Platform Switcher & Copyable Config */}
-      <div className="flex flex-col justify-between gap-5 rounded-[20px] border border-[var(--border)] bg-[var(--bg-elevated)] p-6 sm:p-7">
+      {/* Platform Switcher — Fixed Code Container Height Across All AI Clients */}
+      <div className="flex flex-col justify-between gap-5 rounded-[22px] border border-white/[0.08] bg-[var(--bg-elevated)] p-6 sm:p-8">
         <div>
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="AI client">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap gap-1" role="tablist" aria-label="AI client">
               {MCP_CLIENTS.map((client) => (
                 <button
                   key={client.id}
@@ -57,10 +51,10 @@ export default function McpShowcase() {
                   aria-selected={client.id === clientId}
                   onClick={() => setClientId(client.id)}
                   className={cn(
-                    'rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors',
+                    'rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors',
                     client.id === clientId
-                      ? 'border-[var(--ink)] bg-[var(--ink)] text-[var(--bg)]'
-                      : 'border-[var(--border)] text-[var(--ink-muted)] hover:border-[var(--border-strong)] hover:text-[var(--ink)]'
+                      ? 'bg-[var(--ink)] text-[var(--bg)]'
+                      : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
                   )}
                 >
                   {client.label}
@@ -87,11 +81,13 @@ export default function McpShowcase() {
             </button>
           </div>
 
-          <pre className="overflow-x-auto whitespace-pre-wrap break-words rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4 font-mono text-xs leading-relaxed text-[var(--ink)]">
+          <pre className="h-[188px] overflow-auto whitespace-pre-wrap break-words rounded-xl border border-white/[0.07] bg-[var(--bg)] p-4 font-mono text-xs leading-relaxed text-[var(--ink)]">
             {current.snippet}
           </pre>
 
-          <p className="mt-3 text-sm text-[var(--ink-muted)]">{current.note}</p>
+          <p className="mt-4 min-h-[42px] text-sm leading-relaxed text-[var(--ink-muted)]">
+            {current.note}
+          </p>
         </div>
 
         <a
