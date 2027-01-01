@@ -87,5 +87,56 @@ const faqJsonLd = {
   </head>
   <body>
     <slot />
+
+    <!-- Proximity-lit gradient border glow across every glass container -->
+    <script>
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduceMotion) {
+        const PROXIMITY = 220;
+        const SELECTOR = '.glass-panel, .glass-panel-featured, .footer-top-btn';
+        let pointerX = -9999;
+        let pointerY = -9999;
+        let rafId = 0;
+
+        const update = () => {
+          rafId = 0;
+          const panels = document.querySelectorAll<HTMLElement>(SELECTOR);
+          for (const el of panels) {
+            const rect = el.getBoundingClientRect();
+            const nearX = pointerX >= rect.left - PROXIMITY && pointerX <= rect.right + PROXIMITY;
+            const nearY = pointerY >= rect.top - PROXIMITY && pointerY <= rect.bottom + PROXIMITY;
+
+            if (nearX && nearY) {
+              el.style.setProperty('--bx', `${(pointerX - rect.left).toFixed(1)}px`);
+              el.style.setProperty('--by', `${(pointerY - rect.top).toFixed(1)}px`);
+              el.dataset.borderGlow = 'true';
+            } else if (el.dataset.borderGlow === 'true') {
+              el.dataset.borderGlow = 'false';
+            }
+          }
+        };
+
+        const schedule = () => {
+          if (!rafId) rafId = window.requestAnimationFrame(update);
+        };
+
+        window.addEventListener(
+          'pointermove',
+          (ev) => {
+            if (ev.pointerType === 'touch') return;
+            pointerX = ev.clientX;
+            pointerY = ev.clientY;
+            schedule();
+          },
+          { passive: true }
+        );
+
+        document.documentElement.addEventListener('pointerleave', () => {
+          pointerX = -9999;
+          pointerY = -9999;
+          schedule();
+        });
+      }
+    </script>
   </body>
 </html>

@@ -1,61 +1,78 @@
 ---
 import { FOOTER_COLUMNS, SITE } from '@/data/site';
+
+const PLATFORMS = ['TikTok', 'Reels', 'Shorts'] as const;
+const LANGUAGES = ['8 Native', 'RTL Ready'] as const;
 ---
 
-<footer class="border-t border-[var(--border)] bg-[var(--bg-alt)] pb-10 pt-14">
-  <div class="mx-auto w-full max-w-[1140px] px-6">
-    <!-- Top 4-Column Directory (3 Original Site Columns + 4th Capabilities Column) -->
-    <div class="grid grid-cols-2 gap-10 md:grid-cols-4">
-      {FOOTER_COLUMNS.map((col) => (
-        <div>
-          <h3 class="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--ink-dim)]">
-            {col.heading}
-          </h3>
-          <ul class="mt-4 flex flex-col gap-2.5 text-sm text-[var(--ink-muted)]">
-            {col.links.map((link) => (
-              <li>
-                <a href={link.href} class="transition-colors hover:text-[var(--ink)]">
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
+<footer
+  id="site-footer"
+  class="footer-stage relative overflow-clip border-t border-[var(--border)] bg-[var(--bg-alt)] pb-10 pt-16"
+>
+  <!-- Top Luminous Horizon Hairline -->
+  <div class="footer-horizon-line pointer-events-none absolute inset-x-0 top-0 h-px" aria-hidden="true"></div>
 
-      <!-- Column 4: Platforms, Languages, GDPR -->
-      <div class="flex flex-col gap-5">
-        <div>
-          <h3 class="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--ink-dim)]">
-            Platforms
-          </h3>
-          <ul class="mt-2.5 flex flex-col gap-1 text-sm text-[var(--ink-muted)]">
-            <li>TikTok</li>
-            <li>Reels</li>
-            <li>Shorts</li>
-          </ul>
-        </div>
+  <div class="relative z-10 mx-auto w-full max-w-[1140px] px-6">
+    <!-- Frosted Glass 4-Column Directory Dock -->
+    <div class="glass-panel rounded-[24px] p-7 sm:p-10">
+      <div class="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-4">
+        {FOOTER_COLUMNS.map((col) => (
+          <div>
+            <h3 class="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--ink-dim)]">
+              {col.heading}
+            </h3>
+            <ul class="mt-4 flex flex-col gap-2.5 text-sm text-[var(--ink-muted)]">
+              {col.links.map((link) => (
+                <li>
+                  <a href={link.href} class="footer-link inline-flex items-center transition-colors hover:text-[var(--ink)]">
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
 
-        <div>
-          <h3 class="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--ink-dim)]">
-            Languages
-          </h3>
-          <ul class="mt-2.5 flex flex-col gap-1 text-sm text-[var(--ink-muted)]">
-            <li>8 Native</li>
-            <li>RTL Ready</li>
-          </ul>
-        </div>
+        <!-- Column 4: Platforms, Languages, GDPR -->
+        <div class="flex flex-col gap-5">
+          <div>
+            <h3 class="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--ink-dim)]">
+              Platforms
+            </h3>
+            <ul class="mt-3 flex flex-wrap gap-1.5">
+              {PLATFORMS.map((platform) => (
+                <li class="glass-well rounded-full px-2.5 py-1 text-xs font-medium text-[var(--ink-muted)]">
+                  {platform}
+                </li>
+              ))}
+            </ul>
+          </div>
 
-        <h3 class="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--ink-dim)]">
-          GDPR Ready
-        </h3>
+          <div>
+            <h3 class="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--ink-dim)]">
+              Languages
+            </h3>
+            <ul class="mt-3 flex flex-wrap gap-1.5">
+              {LANGUAGES.map((lang) => (
+                <li class="glass-well rounded-full px-2.5 py-1 text-xs font-medium text-[var(--ink-muted)]">
+                  {lang}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <h3 class="inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--ink-dim)]">
+            <span class="h-1.5 w-1.5 rounded-full bg-[var(--ok)]" aria-hidden="true"></span>
+            GDPR Ready
+          </h3>
+        </div>
       </div>
     </div>
 
-    <!-- Monumental Outlined Brand Wordmark with Cursor-Tracked Radial Gradient Stroke -->
+    <!-- Monumental Outlined Wordmark with True Transparent Interior & Cursor-Tracked Radial Gradient -->
     <div
       id="footer-wordmark-wrap"
-      class="footer-wordmark-wrap my-12 select-none py-2 sm:my-14"
+      class="footer-wordmark-wrap my-10 select-none py-2 sm:my-12"
       aria-hidden="true"
     >
       <svg
@@ -64,49 +81,65 @@ import { FOOTER_COLUMNS, SITE } from '@/data/site';
         class="block h-auto w-full overflow-visible"
       >
         <defs>
+          <!-- Outer-only stroke mask: eliminates variable-font stem overlaps while keeping interiors 100% transparent -->
+          <mask id="cloutiq-outline-mask">
+            <text
+              x="570"
+              y="162"
+              text-anchor="middle"
+              class="footer-svg-text"
+              fill="none"
+              stroke="white"
+              stroke-width="4.4"
+            >
+              {SITE.name.toUpperCase()}
+            </text>
+            <text
+              x="570"
+              y="162"
+              text-anchor="middle"
+              class="footer-svg-text"
+              fill="black"
+              stroke="none"
+            >
+              {SITE.name.toUpperCase()}
+            </text>
+          </mask>
+
           <radialGradient
             id="cloutiq-wordmark-glow"
             gradientUnits="userSpaceOnUse"
             cx="570"
             cy="98"
-            r="260"
+            r="270"
           >
             <stop offset="0%" style="stop-color: var(--wordmark-glow-0);" stop-opacity="1" />
-            <stop offset="28%" style="stop-color: var(--wordmark-glow-1);" stop-opacity="0.95" />
-            <stop offset="62%" style="stop-color: var(--wordmark-glow-2);" stop-opacity="0.48" />
+            <stop offset="30%" style="stop-color: var(--wordmark-glow-1);" stop-opacity="0.96" />
+            <stop offset="65%" style="stop-color: var(--wordmark-glow-2);" stop-opacity="0.52" />
             <stop offset="100%" style="stop-color: var(--wordmark-stroke);" stop-opacity="1" />
           </radialGradient>
         </defs>
 
-        <!-- Base quiet architectural outline -->
-        <text
-          x="570"
-          y="162"
-          text-anchor="middle"
-          class="footer-svg-text footer-svg-base"
-          stroke-width="2.2"
-          paint-order="stroke fill"
-        >
-          {SITE.name.toUpperCase()}
-        </text>
+        <!-- Base architectural outline -->
+        <rect
+          width="1140"
+          height="196"
+          mask="url(#cloutiq-outline-mask)"
+          class="footer-svg-base-fill"
+        />
 
-        <!-- Radial gradient outline spotlight revealed smoothly on hover -->
-        <text
-          id="footer-wordmark-glow-layer"
-          x="570"
-          y="162"
-          text-anchor="middle"
-          class="footer-svg-text footer-svg-glow"
-          stroke="url(#cloutiq-wordmark-glow)"
-          stroke-width="2.4"
-          paint-order="stroke fill"
-        >
-          {SITE.name.toUpperCase()}
-        </text>
+        <!-- Cursor-tracked radial gradient outline spotlight -->
+        <rect
+          width="1140"
+          height="196"
+          mask="url(#cloutiq-outline-mask)"
+          fill="url(#cloutiq-wordmark-glow)"
+          class="footer-svg-glow"
+        />
       </svg>
     </div>
 
-    <!-- Bottom Row: Copyright · Tagline · Back to Top -->
+    <!-- Bottom Bar: Copyright · Tagline · Frosted Back-to-Top Capsule -->
     <div class="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-6 text-xs">
       <span class="font-mono uppercase tracking-[0.12em] text-[var(--ink-dim)]">
         © {SITE.year} {SITE.name}
@@ -118,10 +151,10 @@ import { FOOTER_COLUMNS, SITE } from '@/data/site';
 
       <a
         href="#hero-stage"
-        class="inline-flex items-center gap-1.5 font-medium text-[var(--ink)] transition-colors hover:text-[var(--brand-text)]"
+        class="footer-top-btn glass-well inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-medium text-[var(--ink)] transition-colors hover:border-[var(--brand-text)] hover:text-[var(--brand-text)]"
       >
         Back to top
-        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <svg class="footer-top-arrow h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <path d="M8 13V3M4 7l4-4 4 4" />
         </svg>
       </a>

@@ -24,9 +24,10 @@ export default function BeforeAfterLab() {
 
   return (
     <div
-      className="glass-panel overflow-hidden rounded-[22px]"
+      className="glass-panel rounded-[22px]"
       aria-live="polite"
     >
+      <div className="overflow-hidden rounded-[21px]">
       {/* Clean Single-Accent Header Bar */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-subtle)] px-6 py-4 sm:px-8">
         <div
@@ -181,6 +182,7 @@ export default function BeforeAfterLab() {
             </a>
           </div>
         </div>
+      </div>
       </div>
     </div>
   );

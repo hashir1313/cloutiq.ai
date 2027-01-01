@@ -357,6 +357,7 @@ html.light .theme-toggle .icon-moon {
 }
 
 .glass-panel {
+  position: relative;
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow);
@@ -365,11 +366,48 @@ html.light .theme-toggle .icon-moon {
 }
 
 .glass-panel-featured {
+  position: relative;
   background: var(--glass-bg-featured);
   border: 1px solid var(--glass-border-featured);
   box-shadow: var(--glass-shadow-featured);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
+}
+
+/* Subtle Cursor-Tracked 1px Gradient Border Illumination (Uniform Straight & Corner Arcs) */
+.glass-panel::after,
+.glass-panel-featured::after,
+.footer-top-btn::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1px solid transparent;
+  pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(
+    220px circle at var(--bx, -999px) var(--by, -999px),
+    var(--border-glow-0) 0%,
+    var(--border-glow-1) 34%,
+    var(--border-glow-2) 64%,
+    transparent 82%
+  ) border-box;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) padding-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) padding-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 280ms ease;
+}
+
+.glass-panel[data-border-glow="true"]::after,
+.glass-panel-featured[data-border-glow="true"]::after,
+.footer-top-btn[data-border-glow="true"]::after {
+  opacity: 1;
 }
 
 .glass-well {
@@ -416,17 +454,47 @@ html.light .theme-toggle .icon-moon {
   overflow: hidden;
 }
 
-/* Monumental Outlined Footer Wordmark with Cursor-Tracked Radial Gradient Stroke */
+/* Monumental Outlined Footer Wordmark & Atmospheric Glass Stage */
+.footer-stage {
+  isolation: isolate;
+}
+
+.footer-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(62% 55% at 50% 100%, var(--orb-sky) 0%, transparent 72%),
+    radial-gradient(46% 52% at 22% 18%, var(--orb-cobalt) 0%, transparent 74%);
+}
+
+.footer-horizon-line {
+  background: linear-gradient(
+    90deg,
+    transparent 6%,
+    var(--brand-border) 32%,
+    var(--brand) 50%,
+    var(--brand-border) 68%,
+    transparent 94%
+  );
+  opacity: 0.72;
+}
+
+.footer-top-btn {
+  position: relative;
+}
+
 .footer-svg-text {
   font-family: var(--font-display);
   font-size: 184px;
   font-weight: 800;
   letter-spacing: 22px;
-  fill: var(--bg-alt);
 }
 
-.footer-svg-base {
-  stroke: var(--wordmark-stroke);
+.footer-svg-base-fill {
+  fill: var(--wordmark-stroke);
 }
 
 .footer-svg-glow {
@@ -436,6 +504,16 @@ html.light .theme-toggle .icon-moon {
 
 .footer-wordmark-wrap[data-active="true"] .footer-svg-glow {
   opacity: 1;
+}
+
+.footer-top-arrow {
+  transition: transform 180ms var(--ease-out);
+}
+
+@media (any-hover: hover) {
+  .footer-top-btn:hover .footer-top-arrow {
+    transform: translateY(-2px);
+  }
 }
 
 @keyframes ribbon-enter {
