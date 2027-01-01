@@ -147,6 +147,15 @@ html.light .theme-toggle .icon-moon {
   background: var(--hero-glow), var(--bg);
 }
 
+.hero-shader-canvas {
+  opacity: 0;
+  transition: opacity 550ms var(--ease-out);
+}
+
+.hero-shader-canvas[data-ready="true"] {
+  opacity: 1;
+}
+
 .hero-viewport {
   min-height: 100vh;
   min-height: 100svh;

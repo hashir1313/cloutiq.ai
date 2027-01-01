@@ -1,0 +1,314 @@
+---
+// Lightweight, zero-dependency interactive WebGL fluid-silk hero shader.
+// Pauses off-screen and on hidden tabs, renders a single static frame for reduced motion,
+// and smoothly transitions between Dark and Light palettes via the theme toggle.
+---
+
+<canvas
+  id="hero-shader-canvas"
+  class="hero-shader-canvas pointer-events-none absolute inset-0 h-full w-full"
+  aria-hidden="true"
+></canvas>
+
+<script>
+  const canvas = document.getElementById('hero-shader-canvas') as HTMLCanvasElement | null;
+  const hero = document.getElementById('hero-stage');
+
+  if (canvas && hero) {
+    const gl =
+      (canvas.getContext('webgl', {
+        alpha: true,
+        antialias: false,
+        depth: false,
+        stencil: false,
+        powerPreference: 'low-power',
+      }) as WebGLRenderingContext | null) ||
+      (canvas.getContext('experimental-webgl') as WebGLRenderingContext | null);
+
+    if (gl) {
+      const VERT = `
+        attribute vec2 a_pos;
+        varying vec2 v_uv;
+        void main() {
+          v_uv = a_pos * 0.5 + 0.5;
+          gl_Position = vec4(a_pos, 0.0, 1.0);
+        }
+      `;
+
+      const FRAG = `
+        precision mediump float;
+        varying vec2 v_uv;
+
+        uniform vec2 u_res;
+        uniform float u_time;
+        uniform vec2 u_mouse;
+        uniform float u_hover;
+        uniform float u_light;
+
+        float hash(vec2 p) {
+          p = fract(p * vec2(123.34, 456.21));
+          p += dot(p, p + 45.32);
+          return fract(p.x * p.y);
+        }
+
+        float noise(vec2 p) {
+          vec2 i = floor(p);
+          vec2 f = fract(p);
+          f = f * f * (3.0 - 2.0 * f);
+          float a = hash(i);
+          float b = hash(i + vec2(1.0, 0.0));
+          float c = hash(i + vec2(0.0, 1.0));
+          float d = hash(i + vec2(1.0, 1.0));
+          return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+        }
+
+        float fbm(vec2 p) {
+          float v = 0.0;
+          float amp = 0.55;
+          mat2 rot = mat2(0.80, -0.60, 0.60, 0.80);
+          for (int i = 0; i < 3; i++) {
+            v += amp * noise(p);
+            p = rot * p * 2.02 + vec2(1.7, 9.2);
+            amp *= 0.5;
+          }
+          return v;
+        }
+
+        void main() {
+          vec2 uv = v_uv;
+          float aspect = u_res.x / max(u_res.y, 1.0);
+          vec2 p = (uv - 0.5) * vec2(aspect, 1.0);
+          vec2 m = (u_mouse - 0.5) * vec2(aspect, 1.0);
+
+          // Gentle pointer displacement field
+          vec2 diff = p - m;
+          float dist = length(diff);
+          float pointerField = exp(-dist * dist * 4.4) * u_hover;
+          vec2 warpPos = p * 1.45 - diff * pointerField * 0.42;
+
+          float t = u_time * 0.14;
+          vec2 q = vec2(
+            fbm(warpPos + vec2(0.0, t)),
+            fbm(warpPos + vec2(4.2, -t * 0.85))
+          );
+          float flow = fbm(warpPos + q * 1.65 + vec2(t * 0.45, -t * 0.3));
+
+          // Soft atmospheric ribbon + subtle interactive caustic bloom
+          float ribbon = smoothstep(0.24, 0.84, flow);
+          float crest = smoothstep(0.54, 0.92, flow + pointerField * 0.28);
+          float halo = exp(-dist * dist * 5.6) * u_hover;
+          float vignette = smoothstep(1.38, 0.18, length(p * vec2(0.72, 1.05)));
+
+          // Dark mode palette (#090D14 ground, Cobalt #2563EB, Sky #38BDF8, Ice #7DD3FC)
+          vec3 darkBase = vec3(0.035, 0.051, 0.078);
+          vec3 darkCobalt = vec3(0.115, 0.285, 0.72);
+          vec3 darkSky = vec3(0.220, 0.741, 0.973);
+          vec3 darkIce = vec3(0.560, 0.865, 0.995);
+
+          vec3 darkCol = darkBase;
+          darkCol = mix(darkCol, darkCobalt, ribbon * 0.42 * vignette);
+          darkCol = mix(darkCol, darkSky, crest * 0.28 * vignette);
+          darkCol += darkSky * halo * 0.22;
+          darkCol += darkIce * smoothstep(0.62, 0.98, flow) * halo * 0.16;
+
+          // Light mode palette (#FFFFFF ground, airy Sky #BAE6FD & #38BDF8 watercolor silk)
+          vec3 lightBase = vec3(1.0, 1.0, 1.0);
+          vec3 lightMist = vec3(0.84, 0.935, 0.995);
+          vec3 lightSky = vec3(0.49, 0.83, 0.988);
+          vec3 lightCobalt = vec3(0.62, 0.78, 0.985);
+
+          vec3 lightCol = lightBase;
+          lightCol = mix(lightCol, lightMist, ribbon * 0.62 * vignette);
+          lightCol = mix(lightCol, lightCobalt, crest * 0.28 * vignette);
+          lightCol = mix(lightCol, lightSky, halo * 0.36);
+
+          vec3 col = mix(darkCol, lightCol, u_light);
+
+          // Micro-dither eliminates 8-bit dark gradient banding
+          col += (hash(gl_FragCoord.xy + fract(u_time)) - 0.5) * (1.2 / 255.0);
+
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `;
+
+      const compile = (type: number, source: string): WebGLShader | null => {
+        const shader = gl.createShader(type);
+        if (!shader) return null;
+        gl.shaderSource(shader, source);
+        gl.compileShader(shader);
+        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+          gl.deleteShader(shader);
+          return null;
+        }
+        return shader;
+      };
+
+      const vs = compile(gl.VERTEX_SHADER, VERT);
+      const fs = compile(gl.FRAGMENT_SHADER, FRAG);
+      const program = vs && fs ? gl.createProgram() : null;
+
+      if (vs && fs && program) {
+        gl.attachShader(program, vs);
+        gl.attachShader(program, fs);
+        gl.linkProgram(program);
+
+        if (gl.getProgramParameter(program, gl.LINK_STATUS)) {
+          gl.useProgram(program);
+
+          // Full-screen oversized single triangle
+          const buf = gl.createBuffer();
+          gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+          gl.bufferData(
+            gl.ARRAY_BUFFER,
+            new Float32Array([-1, -1, 3, -1, -1, 3]),
+            gl.STATIC_DRAW
+          );
+
+          const posLoc = gl.getAttribLocation(program, 'a_pos');
+          gl.enableVertexAttribArray(posLoc);
+          gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+          const uRes = gl.getUniformLocation(program, 'u_res');
+          const uTime = gl.getUniformLocation(program, 'u_time');
+          const uMouse = gl.getUniformLocation(program, 'u_mouse');
+          const uHover = gl.getUniformLocation(program, 'u_hover');
+          const uLight = gl.getUniformLocation(program, 'u_light');
+
+          const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          let width = 1;
+          let height = 1;
+          let isVisible = true;
+          let rafId = 0;
+          let elapsed = 2.4;
+          let lastTs = 0;
+
+          let mx = 0.5;
+          let my = 0.5;
+          let tmx = 0.5;
+          let tmy = 0.5;
+          let hover = 0;
+          let tHover = 0;
+          let lightMix = document.documentElement.classList.contains('light') ? 1 : 0;
+          let targetLight = lightMix;
+
+          const resize = () => {
+            const rect = hero.getBoundingClientRect();
+            // Soft fluid shaders look smoother and cost ~60% less GPU at 0.65x internal scale
+            const scale = Math.min(window.devicePixelRatio || 1, 1.5) * 0.65;
+            width = Math.max(1, Math.floor(rect.width * scale));
+            height = Math.max(1, Math.floor(rect.height * scale));
+            if (canvas.width !== width || canvas.height !== height) {
+              canvas.width = width;
+              canvas.height = height;
+              gl.viewport(0, 0, width, height);
+            }
+          };
+
+          const draw = () => {
+            gl.uniform2f(uRes, width, height);
+            gl.uniform1f(uTime, elapsed);
+            gl.uniform2f(uMouse, mx, my);
+            gl.uniform1f(uHover, hover);
+            gl.uniform1f(uLight, lightMix);
+            gl.drawArrays(gl.TRIANGLES, 0, 3);
+          };
+
+          const loop = (now: number) => {
+            rafId = 0;
+            if (!isVisible || document.hidden) return;
+
+            const dt = lastTs ? Math.min((now - lastTs) / 1000, 0.05) : 0.016;
+            lastTs = now;
+
+            if (!reduceMotion) {
+              elapsed += dt;
+            }
+
+            const follow = 1 - Math.exp(-5.2 * dt);
+            const fade = 1 - Math.exp(-4.5 * dt);
+            mx += (tmx - mx) * follow;
+            my += (tmy - my) * follow;
+            hover += (tHover - hover) * fade;
+            lightMix += (targetLight - lightMix) * (1 - Math.exp(-7.5 * dt));
+
+            draw();
+
+            if (!reduceMotion) {
+              rafId = window.requestAnimationFrame(loop);
+            } else if (Math.abs(targetLight - lightMix) > 0.005) {
+              rafId = window.requestAnimationFrame(loop);
+            }
+          };
+
+          const start = () => {
+            if (!rafId && isVisible && !document.hidden) {
+              lastTs = 0;
+              rafId = window.requestAnimationFrame(loop);
+            }
+          };
+
+          // Sync light/dark theme smoothly whenever html class changes
+          const themeObserver = new MutationObserver(() => {
+            targetLight = document.documentElement.classList.contains('light') ? 1 : 0;
+            if (reduceMotion) {
+              lightMix = targetLight;
+              draw();
+            } else {
+              start();
+            }
+          });
+          themeObserver.observe(document.documentElement, {
+            attributes: true,
+            attributeFilter: ['class'],
+          });
+
+          const visObserver = new IntersectionObserver(
+            (entries) => {
+              isVisible = Boolean(entries[0]?.isIntersecting);
+              if (isVisible) start();
+            },
+            { threshold: 0 }
+          );
+          visObserver.observe(hero);
+
+          document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && isVisible) start();
+          });
+
+          window.addEventListener(
+            'resize',
+            () => {
+              resize();
+              if (reduceMotion) draw();
+            },
+            { passive: true }
+          );
+
+          if (!reduceMotion) {
+            hero.addEventListener(
+              'pointermove',
+              (ev) => {
+                if (ev.pointerType === 'touch') return;
+                const rect = hero.getBoundingClientRect();
+                if (!rect.width || !rect.height) return;
+                tmx = Math.min(Math.max((ev.clientX - rect.left) / rect.width, 0), 1);
+                tmy = 1 - Math.min(Math.max((ev.clientY - rect.top) / rect.height, 0), 1);
+                tHover = 1;
+              },
+              { passive: true }
+            );
+
+            hero.addEventListener('pointerleave', () => {
+              tHover = 0;
+            });
+          }
+
+          resize();
+          draw();
+          canvas.dataset.ready = 'true';
+          if (!reduceMotion) start();
+        }
+      }
+    }
+  }
+</script>

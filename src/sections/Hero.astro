@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import HeroShader from '@/components/HeroShader.astro';
 import creatorFitness from '@/assets/creators/creator-fitness.jpg';
 import creatorMealprep from '@/assets/creators/creator-mealprep.jpg';
 import creatorStoryteller from '@/assets/creators/creator-storyteller.jpg';
@@ -12,7 +13,9 @@ import { ROUTES } from '@/data/site';
   class="hero-backdrop hero-viewport relative flex flex-col justify-center px-6 pb-10 pt-24 xl:py-0"
   aria-label="Hero"
 >
-  <div class="relative mx-auto grid w-full max-w-[1360px] place-items-center xl:mt-10 xl:h-[min(760px,calc(100svh-120px))]">
+  <HeroShader />
+
+  <div class="relative z-10 mx-auto grid w-full max-w-[1360px] place-items-center xl:mt-10 xl:h-[min(760px,calc(100svh-120px))]">
     <!-- 4 Edge-Anchored 9:16 Sample Cards (tight vertical stack on left/right edges):
          Layer 1 [data-hero-card]: subtle damped scroll drift
          Layer 2 a.creator-hit: stationary flat 2D hit-box (100% reliable hover, zero edge jitter)
