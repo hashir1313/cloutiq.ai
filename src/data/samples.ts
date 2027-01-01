@@ -1,5 +1,59 @@
 export type SampleId = 'fitness' | 'mealprep';
+export type HeroVideoId = 'fitness' | 'mealprep' | 'storyteller' | 'director';
 export type LabMode = 'before' | 'after';
+
+export interface HeroSampleVideo {
+  id: HeroVideoId;
+  shortLabel: string;
+  tag: string;
+  quote: string;
+  badge: string;
+  durationFallback: string;
+  videoUrl: string;
+  labSample?: SampleId;
+}
+
+// Verified royalty-free 9:16 (720x1280) vertical sample MP4s from Mixkit CDN
+export const HERO_SAMPLE_VIDEOS: readonly HeroSampleVideo[] = [
+  {
+    id: 'fitness',
+    shortLabel: 'TikTok',
+    tag: 'Sample · TikTok',
+    quote: '“The one rule trainers warned me against...”',
+    badge: 'Hook 91',
+    durationFallback: '00:07',
+    videoUrl: 'https://assets.mixkit.co/videos/52079/52079-720.mp4',
+    labSample: 'fitness',
+  },
+  {
+    id: 'mealprep',
+    shortLabel: 'Reels',
+    tag: 'Sample · Reels',
+    quote: '“Five lunches. One pan. Twelve dollars.”',
+    badge: '3 Hooks',
+    durationFallback: '00:15',
+    videoUrl: 'https://assets.mixkit.co/videos/12171/12171-720.mp4',
+    labSample: 'mealprep',
+  },
+  {
+    id: 'storyteller',
+    shortLabel: 'Claude',
+    tag: 'Sample · Claude',
+    quote: '“No coffee for 30 days. Here’s what I missed.”',
+    badge: '58 → Fixed',
+    durationFallback: '00:13',
+    videoUrl: 'https://assets.mixkit.co/videos/41865/41865-720.mp4',
+  },
+  {
+    id: 'director',
+    shortLabel: 'Agency',
+    tag: 'Sample · Agency',
+    quote: 'Pre-review quality gate in 8 native languages.',
+    badge: 'EN · AR · +6',
+    durationFallback: '00:15',
+    videoUrl: 'https://assets.mixkit.co/videos/2963/2963-720.mp4',
+  },
+] as const;
 
 export interface ScoreMeter {
   label: string;

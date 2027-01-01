@@ -256,6 +256,10 @@ html.light .theme-toggle .icon-moon {
     border-color: var(--brand);
     transform: rotate(var(--card-tilt, 0deg)) scale(1.03);
   }
+  .creator-hit:hover .creator-play {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
   .hook-option:hover {
     border-color: var(--brand);
     transform: translateY(-2px);
@@ -277,6 +281,61 @@ html.light .theme-toggle .icon-moon {
   pointer-events: none;
   transform: rotate(var(--card-tilt, 0deg)) scale(1);
   transition: transform 320ms var(--ease-out), border-color 200ms ease;
+}
+
+.creator-play {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  z-index: 15;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 9999px;
+  color: #ffffff;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.92);
+  transition: opacity 220ms ease, transform 240ms var(--ease-out);
+  pointer-events: none;
+}
+
+/* Custom Vertical Video Viewer Modal */
+.video-modal-backdrop {
+  background-color: rgba(5, 9, 16, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  animation: modal-fade-in 200ms ease-out both;
+}
+
+.video-modal-shell {
+  animation: modal-shell-in 260ms var(--ease-out) both;
+}
+
+@media (any-hover: hover) {
+  .video-close-btn:hover {
+    background-color: var(--brand-hover);
+  }
+}
+
+@keyframes modal-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-shell-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
 }
 
 .hook-option {
