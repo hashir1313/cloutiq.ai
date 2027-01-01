@@ -10,7 +10,7 @@ import { FAQ_ITEMS } from '@/data/faq';
       </h2>
     </div>
 
-    <div class="flex max-w-[820px] flex-col gap-3" data-faq-accordion>
+    <div class="flex w-full flex-col gap-3" data-faq-accordion>
       {FAQ_ITEMS.map((item, idx) => {
         const isOpen = idx === 0;
         const panelId = `faq-panel-${idx}`;
@@ -41,7 +41,7 @@ import { FAQ_ITEMS } from '@/data/faq';
 
             <div id={panelId} class="faq-panel" role="region">
               <div class="faq-panel-inner">
-                <p class="max-w-[66ch] px-6 pb-5 text-sm leading-relaxed text-[var(--ink-muted)] sm:text-[15px]">
+                <p class="max-w-[74ch] px-6 pb-5 text-sm leading-relaxed text-[var(--ink-muted)] sm:text-[15px]">
                   {item.answer}
                 </p>
               </div>
