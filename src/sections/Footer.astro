@@ -2,7 +2,7 @@
 import { FOOTER_COLUMNS, SITE } from '@/data/site';
 ---
 
-<footer class="border-t border-white/[0.08] pb-10 pt-14">
+<footer class="border-t border-[var(--border)] bg-[var(--bg-alt)] pb-10 pt-14">
   <div class="mx-auto w-full max-w-[1140px] px-6">
     <!-- Top 4-Column Directory (3 Original Site Columns + 4th Capabilities Column) -->
     <div class="grid grid-cols-2 gap-10 md:grid-cols-4">
@@ -71,10 +71,10 @@ import { FOOTER_COLUMNS, SITE } from '@/data/site';
             cy="98"
             r="260"
           >
-            <stop offset="0%" stop-color="#7DD3FC" stop-opacity="1" />
-            <stop offset="28%" stop-color="#38BDF8" stop-opacity="0.95" />
-            <stop offset="62%" stop-color="#2563EB" stop-opacity="0.42" />
-            <stop offset="100%" stop-color="rgba(186, 214, 247, 0.16)" stop-opacity="1" />
+            <stop offset="0%" style="stop-color: var(--wordmark-glow-0);" stop-opacity="1" />
+            <stop offset="28%" style="stop-color: var(--wordmark-glow-1);" stop-opacity="0.95" />
+            <stop offset="62%" style="stop-color: var(--wordmark-glow-2);" stop-opacity="0.48" />
+            <stop offset="100%" style="stop-color: var(--wordmark-stroke);" stop-opacity="1" />
           </radialGradient>
         </defs>
 
@@ -83,9 +83,7 @@ import { FOOTER_COLUMNS, SITE } from '@/data/site';
           x="570"
           y="162"
           text-anchor="middle"
-          class="footer-svg-text"
-          fill="var(--bg)"
-          stroke="rgba(186, 214, 247, 0.16)"
+          class="footer-svg-text footer-svg-base"
           stroke-width="2.2"
           paint-order="stroke fill"
         >
@@ -99,7 +97,6 @@ import { FOOTER_COLUMNS, SITE } from '@/data/site';
           y="162"
           text-anchor="middle"
           class="footer-svg-text footer-svg-glow"
-          fill="var(--bg)"
           stroke="url(#cloutiq-wordmark-glow)"
           stroke-width="2.4"
           paint-order="stroke fill"
@@ -110,7 +107,7 @@ import { FOOTER_COLUMNS, SITE } from '@/data/site';
     </div>
 
     <!-- Bottom Row: Copyright · Tagline · Back to Top -->
-    <div class="flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.06] pt-6 text-xs">
+    <div class="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-6 text-xs">
       <span class="font-mono uppercase tracking-[0.12em] text-[var(--ink-dim)]">
         © {SITE.year} {SITE.name}
       </span>
@@ -121,7 +118,7 @@ import { FOOTER_COLUMNS, SITE } from '@/data/site';
 
       <a
         href="#hero-stage"
-        class="inline-flex items-center gap-1.5 font-medium text-[var(--ink)] transition-colors hover:text-[var(--brand)]"
+        class="inline-flex items-center gap-1.5 font-medium text-[var(--ink)] transition-colors hover:text-[var(--brand-text)]"
       >
         Back to top
         <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">

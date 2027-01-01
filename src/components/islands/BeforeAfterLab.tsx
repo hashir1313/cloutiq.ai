@@ -24,11 +24,11 @@ export default function BeforeAfterLab() {
 
   return (
     <div
-      className="overflow-hidden rounded-[22px] border border-white/[0.08] bg-[var(--bg-elevated)]"
+      className="overflow-hidden rounded-[22px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)]"
       aria-live="polite"
     >
       {/* Clean Single-Accent Header Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.07] px-6 py-4 sm:px-8">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-subtle)] px-6 py-4 sm:px-8">
         <div
           className="flex items-center gap-1"
           role="tablist"
@@ -44,7 +44,7 @@ export default function BeforeAfterLab() {
               className={cn(
                 'rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors',
                 sampleId === id
-                  ? 'bg-white/[0.08] text-[var(--ink)]'
+                  ? 'bg-[var(--fill-active)] text-[var(--ink)]'
                   : 'text-[var(--ink-dim)] hover:text-[var(--ink-muted)]'
               )}
             >
@@ -54,7 +54,7 @@ export default function BeforeAfterLab() {
         </div>
 
         <div
-          className="inline-flex rounded-full border border-white/[0.08] bg-[var(--bg)] p-1"
+          className="inline-flex rounded-full border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-1"
           role="tablist"
           aria-label="Before or after CloutIQ rewrite"
         >
@@ -92,7 +92,7 @@ export default function BeforeAfterLab() {
       {/* Primary Two-Column Stage — Zero Nested Boxes */}
       <div className="grid grid-cols-1 lg:grid-cols-[1.3fr_0.85fr]">
         {/* Left: Script Focus */}
-        <div className="flex flex-col justify-between gap-8 border-b border-white/[0.07] p-7 sm:p-10 lg:border-b-0 lg:border-r">
+        <div className="flex flex-col justify-between gap-8 border-b border-[var(--border-subtle)] p-7 sm:p-10 lg:border-b-0 lg:border-r">
           <div>
             <p className="mb-5 font-mono text-xs text-[var(--ink-dim)]">
               Sample · {current.tabLabel}
@@ -102,7 +102,7 @@ export default function BeforeAfterLab() {
                 seg.type === 'cue' ? (
                   <span
                     key={i}
-                    className="mx-1 my-1 inline-block rounded-md bg-white/[0.05] px-2 py-0.5 align-middle font-mono text-xs tracking-normal text-[var(--ink-muted)]"
+                    className="mx-1 my-1 inline-block rounded-md bg-[var(--fill-subtle)] px-2 py-0.5 align-middle font-mono text-xs tracking-normal text-[var(--ink-muted)]"
                   >
                     {seg.value}
                   </span>
@@ -113,7 +113,7 @@ export default function BeforeAfterLab() {
             </div>
           </div>
 
-          <p className="border-t border-white/[0.07] pt-5 text-sm leading-relaxed text-[var(--ink-muted)]">
+          <p className="border-t border-[var(--border-subtle)] pt-5 text-sm leading-relaxed text-[var(--ink-muted)]">
             <span className="font-semibold text-[var(--ink)]">{view.diagnosisLead}</span>{' '}
             {view.diagnosisBody}
           </p>
@@ -127,7 +127,7 @@ export default function BeforeAfterLab() {
               <span
                 className={cn(
                   'font-display text-6xl font-extrabold leading-none tracking-[-0.04em] transition-colors duration-200',
-                  view.isStrong ? 'text-[var(--brand)]' : 'text-[var(--danger)]'
+                  view.isStrong ? 'text-[var(--brand-text)]' : 'text-[var(--danger)]'
                 )}
               >
                 {view.bigScore}
@@ -153,7 +153,7 @@ export default function BeforeAfterLab() {
                     {meter.display}
                   </span>
                 </div>
-                <div className="h-1 w-full overflow-hidden rounded-full bg-white/[0.07]">
+                <div className="h-1 w-full overflow-hidden rounded-full bg-[var(--fill-subtle)]">
                   <div
                     style={{
                       transform: `scaleX(${meter.pct / 100})`,
@@ -169,12 +169,12 @@ export default function BeforeAfterLab() {
             ))}
           </div>
 
-          <div className="flex items-center justify-between gap-4 border-t border-white/[0.07] pt-5">
+          <div className="flex items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-5">
             <span className="text-xs text-[var(--ink-dim)]">AI structural estimate</span>
             <a
               href={ROUTES.register}
               data-cta="lab-score-own"
-              className="btn-ghost text-sm text-[var(--brand)]"
+              className="btn-ghost text-sm text-[var(--brand-text)]"
             >
               Score your script
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

@@ -107,7 +107,7 @@ export default function RetentionCurve() {
       onKeyDown={handleKeyDown}
       role="region"
       aria-label="Interactive predicted retention curve. Move across the chart or use left and right arrow keys to inspect timestamps."
-      className="rounded-[22px] border border-white/[0.08] bg-[var(--bg-elevated)] p-6 sm:p-8"
+      className="rounded-[22px] border border-[var(--border)] bg-[var(--bg-elevated)] p-6 sm:p-8"
     >
       {/* Clean Live Readout Header */}
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
@@ -123,7 +123,7 @@ export default function RetentionCurve() {
         <div className="flex items-baseline gap-5 font-mono">
           <div className="text-right">
             <span className="block text-xs text-[var(--ink-dim)]">Rewrite</span>
-            <span className="text-lg font-bold text-[var(--brand)]">{active.rewritePct}%</span>
+            <span className="text-lg font-bold text-[var(--brand-text)]">{active.rewritePct}%</span>
           </div>
           <div className="text-right">
             <span className="block text-xs text-[var(--ink-dim)]">Original</span>
@@ -182,7 +182,7 @@ export default function RetentionCurve() {
         <path
           d={REWRITE_LINE}
           fill="none"
-          stroke="var(--brand)"
+          stroke="var(--brand-text)"
           strokeWidth="2.5"
           strokeLinecap="round"
         />
@@ -200,12 +200,12 @@ export default function RetentionCurve() {
 
         {/* Active Markers (exact curve positions) */}
         <circle cx={activeX} cy={activeOriginalY} r="4" fill="var(--danger)" />
-        <circle cx={activeX} cy={activeRewriteY} r="10" fill="var(--brand)" fillOpacity="0.16" />
+        <circle cx={activeX} cy={activeRewriteY} r="10" fill="var(--brand)" fillOpacity="0.18" />
         <circle
           cx={activeX}
           cy={activeRewriteY}
           r="5"
-          fill="var(--brand)"
+          fill="var(--brand-text)"
           stroke="var(--bg-elevated)"
           strokeWidth="2"
         />
@@ -221,7 +221,7 @@ export default function RetentionCurve() {
               y={HEIGHT - 6}
               textAnchor="middle"
               onClick={() => setActiveIdx(idx)}
-              fill={isCurrent ? 'var(--brand)' : 'var(--ink-dim)'}
+              fill={isCurrent ? 'var(--brand-text)' : 'var(--ink-dim)'}
               fontFamily="var(--font-mono)"
               fontSize="11"
               fontWeight={isCurrent ? '600' : '400'}
@@ -234,8 +234,8 @@ export default function RetentionCurve() {
       </svg>
 
       {/* Unboxed Single-Line Insight Below Hairline */}
-      <p className="mt-5 border-t border-white/[0.07] pt-4 text-sm leading-relaxed text-[var(--ink-muted)]">
-        <span className="font-mono text-xs font-semibold text-[var(--brand)]">{active.time}</span>
+      <p className="mt-5 border-t border-[var(--border-subtle)] pt-4 text-sm leading-relaxed text-[var(--ink-muted)]">
+        <span className="font-mono text-xs font-semibold text-[var(--brand-text)]">{active.time}</span>
         <span className="mx-2 text-[var(--ink-dim)]">·</span>
         <strong className="font-semibold text-[var(--ink)]">{active.title}:</strong>{' '}
         {active.detail}

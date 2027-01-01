@@ -22,7 +22,7 @@ export default function PricingToggle() {
         </div>
 
         <div
-          className="inline-flex rounded-full border border-white/[0.08] bg-[var(--bg-elevated)] p-1"
+          className="inline-flex rounded-full border border-[var(--border)] bg-[var(--bg-inset)] p-1"
           role="tablist"
           aria-label="Billing interval"
         >
@@ -71,15 +71,15 @@ export default function PricingToggle() {
               className={cn(
                 'flex flex-col justify-between gap-7 rounded-[22px] border p-7',
                 tier.featured
-                  ? 'border-[var(--brand)] bg-[linear-gradient(180deg,var(--brand-soft)_0%,var(--bg-elevated)_46%)]'
-                  : 'border-white/[0.08] bg-[var(--bg-elevated)]'
+                  ? 'border-[var(--brand-text)] bg-[linear-gradient(180deg,var(--brand-soft)_0%,var(--bg-elevated)_46%)]'
+                  : 'border-[var(--border)] bg-[var(--bg-elevated)]'
               )}
             >
               <div>
                 <h3
                   className={cn(
                     'font-display text-xl font-bold',
-                    tier.featured ? 'text-[var(--brand)]' : 'text-[var(--ink)]'
+                    tier.featured ? 'text-[var(--brand-text)]' : 'text-[var(--ink)]'
                   )}
                 >
                   {tier.name}
@@ -105,7 +105,7 @@ export default function PricingToggle() {
                   {tier.features.map((feat) => (
                     <li key={feat} className="flex items-start gap-2.5 text-sm text-[var(--ink)]">
                       <Check
-                        className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand)]"
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-text)]"
                         aria-hidden="true"
                       />
                       <span>{feat}</span>

@@ -1,30 +1,143 @@
 :root {
-  --bg: #090D14;
-  --bg-elevated: #101621;
-  --bg-surface: #161F2E;
-  --border: rgba(186, 214, 247, 0.11);
-  --border-strong: rgba(186, 214, 247, 0.24);
+  color-scheme: dark;
 
+  /* Dual-Tone Alternating Section Grounds */
+  --bg: #090D14;
+  --bg-alt: #101724;
+  --bg-elevated: #151E2E;
+  --bg-surface: #1C273A;
+  --bg-inset: #0B1019;
+
+  /* Semantic Borders & Subtle Fills */
+  --border: rgba(186, 214, 247, 0.11);
+  --border-subtle: rgba(186, 214, 247, 0.08);
+  --border-strong: rgba(186, 214, 247, 0.24);
+  --fill-subtle: rgba(255, 255, 255, 0.07);
+  --fill-active: rgba(255, 255, 255, 0.09);
+
+  /* Typography */
   --ink: #EEF4FB;
   --ink-muted: #94A6BD;
   --ink-dim: #7387A1;
 
+  /* Brand Sky Blue (vivid fills vs WCAG AA text) */
   --brand: #38BDF8;
   --brand-hover: #60CDF9;
   --brand-ink: #06111D;
+  --brand-text: #38BDF8;
   --brand-cobalt: #2563EB;
   --brand-surface: rgba(56, 189, 248, 0.12);
-  --brand-soft: rgba(56, 189, 248, 0.06);
+  --brand-soft: rgba(56, 189, 248, 0.07);
   --brand-tint: rgba(56, 189, 248, 0.03);
   --brand-border: rgba(56, 189, 248, 0.34);
   --brand-guide: rgba(56, 189, 248, 0.5);
   --grid-line: rgba(186, 214, 247, 0.08);
 
+  /* Semantic Status */
   --ok: #34D399;
   --ok-surface: rgba(52, 211, 153, 0.12);
   --danger: #F87171;
   --danger-ink: #1D0606;
   --danger-surface: rgba(248, 113, 113, 0.12);
 
+  /* Chrome & Depth */
+  --nav-bg: rgba(19, 25, 36, 0.96);
+  --nav-border: rgba(255, 255, 255, 0.09);
+  --nav-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 14px 36px rgba(0, 0, 0, 0.56),
+    0 4px 12px rgba(0, 0, 0, 0.34);
+  --hero-glow: radial-gradient(
+    58% 48% at 50% 46%,
+    rgba(37, 99, 235, 0.17) 0%,
+    rgba(56, 189, 248, 0.06) 36%,
+    rgba(9, 13, 20, 0) 76%
+  );
+  --ribbon-shadow: 0 20px 44px rgba(0, 0, 0, 0.48);
+  --photo-border: rgba(255, 255, 255, 0.15);
+  --photo-shadow: 0 24px 50px rgba(0, 0, 0, 0.52);
+  --final-cta-glow: radial-gradient(
+    65% 100% at 50% 0%,
+    rgba(56, 189, 248, 0.14) 0%,
+    var(--bg-elevated) 70%
+  );
+
+  /* Footer Monumental Wordmark */
+  --wordmark-stroke: rgba(186, 214, 247, 0.16);
+  --wordmark-glow-0: #7DD3FC;
+  --wordmark-glow-1: #38BDF8;
+  --wordmark-glow-2: #2563EB;
+
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.light {
+  color-scheme: light;
+
+  /* Dual-Tone Alternating Section Grounds */
+  --bg: #FFFFFF;
+  --bg-alt: #F1F5FA;
+  --bg-elevated: #FFFFFF;
+  --bg-surface: #E9EFF7;
+  --bg-inset: #F4F7FB;
+
+  /* Semantic Borders & Subtle Fills */
+  --border: rgba(11, 19, 32, 0.11);
+  --border-subtle: rgba(11, 19, 32, 0.08);
+  --border-strong: rgba(11, 19, 32, 0.2);
+  --fill-subtle: rgba(11, 19, 32, 0.06);
+  --fill-active: rgba(11, 19, 32, 0.09);
+
+  /* Typography (WCAG AA+ on #FFFFFF and #F1F5FA) */
+  --ink: #0B1320;
+  --ink-muted: #475870;
+  --ink-dim: #5A6E87;
+
+  /* Brand Sky Blue (vivid fills + AA-compliant Sky 600 text) */
+  --brand: #38BDF8;
+  --brand-hover: #0EA5E9;
+  --brand-ink: #06111D;
+  --brand-text: #0284C7;
+  --brand-cobalt: #2563EB;
+  --brand-surface: rgba(2, 132, 199, 0.1);
+  --brand-soft: rgba(56, 189, 248, 0.1);
+  --brand-tint: rgba(56, 189, 248, 0.05);
+  --brand-border: rgba(2, 132, 199, 0.32);
+  --brand-guide: rgba(2, 132, 199, 0.45);
+  --grid-line: rgba(11, 19, 32, 0.1);
+
+  /* Semantic Status (WCAG AA+ on light surfaces) */
+  --ok: #059669;
+  --ok-surface: rgba(5, 150, 105, 0.1);
+  --danger: #DC2626;
+  --danger-ink: #FFFFFF;
+  --danger-surface: rgba(220, 38, 38, 0.1);
+
+  /* Chrome & Depth */
+  --nav-bg: rgba(255, 255, 255, 0.94);
+  --nav-border: rgba(11, 19, 32, 0.1);
+  --nav-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 12px 32px rgba(11, 19, 32, 0.1),
+    0 2px 8px rgba(11, 19, 32, 0.05);
+  --hero-glow: radial-gradient(
+    58% 48% at 50% 46%,
+    rgba(56, 189, 248, 0.16) 0%,
+    rgba(37, 99, 235, 0.05) 38%,
+    rgba(255, 255, 255, 0) 76%
+  );
+  --ribbon-shadow: 0 16px 34px rgba(11, 19, 32, 0.14);
+  --photo-border: rgba(11, 19, 32, 0.12);
+  --photo-shadow: 0 20px 44px rgba(11, 19, 32, 0.18);
+  --final-cta-glow: radial-gradient(
+    65% 100% at 50% 0%,
+    rgba(56, 189, 248, 0.18) 0%,
+    #F4F8FD 72%
+  );
+
+  /* Footer Monumental Wordmark */
+  --wordmark-stroke: rgba(11, 19, 32, 0.16);
+  --wordmark-glow-0: #0284C7;
+  --wordmark-glow-1: #0EA5E9;
+  --wordmark-glow-2: #2563EB;
 }
